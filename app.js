@@ -324,7 +324,7 @@ function showLb(i) {
   lbIdx = (i + photos.length) % photos.length;
   const p = photos[lbIdx];
   $('lbImg').src = 'assets/' + p.f; $('lbImg').alt = lang === 'en' ? p.en : p.bn;
-  $('lbCap').textContent = (lang === 'en' ? p.en + '. Photo: Al Imran' : p.bn + '। ছবি: আল ইমরান');
+  $('lbCap').textContent = lang === 'en' ? p.en : p.bn;
   if (!lb.open) lb.showModal ? lb.showModal() : lb.setAttribute('open', '');
 }
 $('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) showLb(+b.dataset.i); });
@@ -385,6 +385,100 @@ function drawInk(now) {
   ictx.globalAlpha = 1;
   raf = drops.length ? requestAnimationFrame(drawInk) : 0;
 }
+
+/* ---------- bakultala footer ---------- */
+(function bakul() {
+  const box = $('bakul'), cv = $('petals'), cx = cv.getContext('2d');
+  // flowers on the canopy
+  const g = $('bkDots'); let dots = '';
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random());
+    const x = 600 + Math.cos(a) * r * 290, y = 120 + Math.sin(a) * r * 95;
+    dots += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="4.2" fill="#faf5ea"/><circle r="1.6" fill="#f2c230"/></g>`;
+  }
+  g.innerHTML = dots;
+  let W = 0, H = 0, fl = [], running = false, visible = false;
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  new ResizeObserver(size).observe(cv);
+  function treeBox() { const s = Math.min(W / 1200, H / 360); const w = 1200 * s; return {x0: (W - w) / 2 + 310 * s, x1: (W - w) / 2 + 890 * s, y0: H - 360 * s + 30 * s, y1: H - 360 * s + 210 * s, floor: H - 22 * s}; }
+  function add(x, y) {
+    const t = treeBox();
+    if (x === undefined) { x = t.x0 + Math.random() * (t.x1 - t.x0); y = t.y0 + Math.random() * (t.y1 - t.y0); }
+    fl.push({x, y, vx: (Math.random() - .5) * .4, vy: .25 + Math.random() * .5, r: 3 + Math.random() * 2.5, rot: Math.random() * 6, vr: (Math.random() - .5) * .08, ph: Math.random() * 6, floor: t.floor - Math.random() * 14, rest: 0});
+    if (fl.length > 220) fl.shift();
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }
+  function flower(f) {
+    cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot);
+    cx.fillStyle = '#faf5ea'; cx.strokeStyle = 'rgba(61,23,48,.35)'; cx.lineWidth = .6;
+    for (let k = 0; k < 8; k++) { cx.rotate(Math.PI / 4); cx.beginPath(); cx.ellipse(f.r * .9, 0, f.r * .75, f.r * .28, 0, 0, 7); cx.fill(); cx.stroke(); }
+    cx.fillStyle = '#e0a020'; cx.beginPath(); cx.arc(0, 0, f.r * .38, 0, 7); cx.fill();
+    cx.restore();
+  }
+  let lastAuto = 0;
+  function step(now) {
+    cx.clearRect(0, 0, W, H);
+    if (visible && !reduce && now - lastAuto > 650) { lastAuto = now; add(); }
+    for (const f of fl) {
+      if (f.y < f.floor) { f.ph += .03; f.x += f.vx + Math.sin(f.ph) * .45; f.y += f.vy; f.rot += f.vr; }
+      else f.rest++;
+      flower(f);
+    }
+    fl = fl.filter(f => f.rest < 600);
+    running = fl.length > 0 || visible;
+    if (running) requestAnimationFrame(step);
+  }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting && !reduce; if (visible && !running) { running = true; requestAnimationFrame(step); } }).observe(box);
+  box.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = reduce ? 8 : 24;
+    for (let i = 0; i < n; i++) add(x + (Math.random() - .5) * 140, Math.max(0, y - 60 + (Math.random() - .5) * 80));
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    chime();
+  });
+
+  /* ambient sound, made in the browser (wind in leaves + birds), off by default */
+  let ac = null, master = null, birdT = 0, on = false;
+  function start() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    if (!ac) {
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      const len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); let l = 0;
+      for (let i = 0; i < len; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.2; }
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = .6;
+      const wg = ac.createGain(); wg.gain.value = .35;
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .09; lg.gain.value = .22; lfo.connect(lg); lg.connect(wg.gain); lfo.start();
+      src.connect(bp); bp.connect(wg); wg.connect(master); src.start();
+    }
+    ac.resume(); master.gain.setTargetAtTime(.5, ac.currentTime, .6);
+    const bird = () => { if (!on) return; chirp(); birdT = setTimeout(bird, 1500 + Math.random() * 4500); };
+    birdT = setTimeout(bird, 800);
+    return true;
+  }
+  function chirp() {
+    const t = ac.currentTime, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1500;
+    for (let i = 0; i < n; i++) {
+      const o = ac.createOscillator(), gg = ac.createGain(), s = t + i * (.09 + Math.random() * .05);
+      o.type = 'sine'; o.frequency.setValueAtTime(base, s); o.frequency.exponentialRampToValueAtTime(base * (1.3 + Math.random() * .4), s + .06);
+      gg.gain.setValueAtTime(0, s); gg.gain.linearRampToValueAtTime(.05, s + .01); gg.gain.exponentialRampToValueAtTime(.0008, s + .08);
+      o.connect(gg); gg.connect(master); o.start(s); o.stop(s + .1);
+    }
+  }
+  function chime() {
+    if (!on || !ac) return;
+    const t = ac.currentTime;
+    [1318, 1760, 2093].forEach((f, i) => { const o = ac.createOscillator(), gg = ac.createGain(), s = t + i * .07; o.frequency.value = f; gg.gain.setValueAtTime(0, s); gg.gain.linearRampToValueAtTime(.04, s + .01); gg.gain.exponentialRampToValueAtTime(.0005, s + .9); o.connect(gg); gg.connect(master); o.start(s); o.stop(s + 1); });
+  }
+  function stop() { clearTimeout(birdT); if (ac) master.gain.setTargetAtTime(0, ac.currentTime, .3); }
+  const btn = $('bkSound');
+  function label() {
+    btn.dataset.bn = on ? 'শব্দ: চালু' : 'শব্দ: বন্ধ'; btn.dataset.en = on ? 'Sound: on' : 'Sound: off';
+    btn.textContent = lang === 'en' ? btn.dataset.en : btn.dataset.bn; btn.setAttribute('aria-pressed', on);
+  }
+  btn.addEventListener('click', () => { on = !on; if (on) { if (!start()) on = false; } else stop(); label(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && on) { on = false; stop(); label(); } });
+})();
 
 /* ---------- sketch pad ---------- */
 const pad = $('pad'), pctx = pad.getContext('2d');

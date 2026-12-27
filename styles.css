@@ -228,7 +228,7 @@ h1{margin:0}
 .padmsg{color:var(--mute);font-size:15px}
 
 /* footer */
-.foot{position:relative;background:var(--paper2);padding:100px 0 48px}
+.foot{position:relative;background:var(--paper2);padding:60px 0 48px}
 .foot .wave{top:0;bottom:auto;border-bottom:0;border-top:6px solid var(--orange)}
 .foot p{max-width:52em}
 .srcs a{color:inherit}
@@ -274,3 +274,21 @@ h1{margin:0}
 .renders figure{margin:0}
 .renders img{width:100%;height:auto;border-radius:10px;display:block}
 .renders figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+
+/* bakultala footer */
+.credit-line{margin:28px 0 0;font-size:18px;color:var(--ink)}
+.credit-line::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:middle}
+.bakul{position:relative;height:clamp(260px,34vw,400px);margin-top:10px;cursor:pointer;touch-action:manipulation;overflow:hidden}
+.bk-tree{position:absolute;inset:0;width:100%;height:100%}
+.bk-tree .bk-canopy,.bk-tree #bkDots{transform-origin:600px 230px}
+.bakul.shake .bk-canopy,.bakul.shake #bkDots{animation:bkshake .6s ease-out}
+@keyframes bkshake{20%{transform:rotate(1.4deg)}45%{transform:rotate(-1.1deg)}70%{transform:rotate(.6deg)}100%{transform:none}}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bk-ui{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 clamp(16px,4vw,48px);pointer-events:none}
+.bk-name{margin:0;display:grid;gap:2px}
+.bk-name b{font-size:clamp(20px,2.4vw,26px);color:var(--ink)}
+.bk-name span{color:var(--mute);font-size:15px}
+.bk-sound{pointer-events:auto;border:2px solid var(--orange);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;cursor:pointer}
+.bk-sound[aria-pressed=true]{background:var(--orange);color:#fff}
+.foot-in{border-top:6px solid var(--teal);padding-top:28px}
+@media(prefers-reduced-motion:reduce){.bakul.shake .bk-canopy,.bakul.shake #bkDots{animation:none}}
