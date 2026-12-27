@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জয়নুল উৎসব ২০২৬</title>
+<meta name="claude:search" content="A bilingual Bangla and English tribute site for Jainul Utsab, the yearly festival of the Faculty of Fine Arts, University of Dhaka, held for Shilpacharya Zainul Abedin's birthday. Visitors see the live three-day schedule, the artist's life as an ink timeline, past festival years and award winners, a map of the folk crafts at the fair and a brush sketchpad. Ink-and-brush black and white with festival red, teal, purple and yellow.">
+<meta name="description" content="জয়নুল উৎসব: ঢাকা বিশ্ববিদ্যালয়ের চারুকলা অনুষদের বার্ষিক উৎসব, শিল্পাচার্য জয়নুল আবেদিনের জন্মদিনে।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="জয়নুল উৎসব">
+    <span class="mark-word">জয়নুল উৎসব</span>
+    <span class="mark-year" id="markYear">২০২৬</span>
+  </a>
+  <nav class="nav scroll" aria-label="অংশ">
+    <a href="#schedule" data-en="Schedule">সূচি</a>
+    <a href="#life" data-en="His life">জীবন</a>
+    <a href="#years" data-en="Past years">ইতিহাস</a>
+    <a href="#crafts" data-en="Crafts">কারুশিল্প</a>
+    <a href="#charukala" data-en="Charukala">চারুকলা</a>
+    <a href="#sketch" data-en="Sketch">কালির খাতা</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="ink" class="ink" aria-hidden="true"></canvas>
+  <svg class="garland" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C100 0 200 80 300 40 S500 0 600 40 S800 80 900 40 S1100 0 1200 40" fill="none" stroke="var(--purple)" stroke-width="14"/>
+    <path d="M60 52 q90 -46 180 0" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M360 34 q90 46 180 0" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M660 52 q90 -46 180 0" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M960 34 q90 46 180 0" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round"/>
+    <g fill="var(--yellow)"><ellipse cx="150" cy="18" rx="22" ry="13"/><ellipse cx="450" cy="66" rx="22" ry="13"/><ellipse cx="750" cy="18" rx="22" ry="13"/><ellipse cx="1050" cy="66" rx="22" ry="13"/></g>
+  </svg>
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="kicker" data-en="Faculty of Fine Arts, University of Dhaka">ঢাকা বিশ্ববিদ্যালয় চারুকলা অনুষদ</p>
+      <h1><span class="word">জয়নুল উৎসব</span> <span class="yr" id="heroYear">২০২৬</span></h1>
+      <p class="lede" data-en="Three days for Shilpacharya Zainul Abedin's 112th birthday: a folk fair, exhibitions, a memorial lecture and the Zainul Award.">শিল্পাচার্য জয়নুল আবেদিনের ১১২তম জন্মবার্ষিকীতে তিন দিনের মেলা, প্রদর্শনী, স্মারক বক্তৃতা আর জয়নুল সম্মাননা।</p>
+      <p class="when"><strong data-en="27 to 29 December">২৭ থেকে ২৯ ডিসেম্বর</strong> <span data-en="Stalls open 10 am to 7 pm">· স্টল খোলা সকাল ১০টা থেকে সন্ধ্যা ৭টা</span></p>
+      <div class="status" id="status" aria-live="polite"></div>
+      <a class="btn" href="#schedule" data-en="See today's schedule">আজকের সূচি দেখুন</a>
+    </div>
+    <figure class="hero-art">
+      <img src="assets/zainul-stencil.png" width="462" height="672" alt="জয়নুল উৎসবের লোগোর স্টেনসিল প্রতিকৃতি">
+    </figure>
+  </div>
+  <p class="ink-hint" data-en="Move across the page to leave an ink trail">পাতার ওপর আঙুল বা মাউস বুলিয়ে কালির দাগ টানুন</p>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div>
+      <h2 data-en="A birthday that became a fair">জন্মদিন থেকে মেলা</h2>
+      <p data-en="Since 2009 the Faculty of Fine Arts has marked Zainul Abedin's birthday, 29 December, with a festival on its own grounds. Students and teachers of eight departments sell their work, artisans come from across Bangladesh, and the faculty honours artists with the Zainul Award.">২০০৯ সাল থেকে চারুকলা অনুষদ জয়নুল আবেদিনের জন্মদিন, ২৯ ডিসেম্বর, নিজের আঙিনায় উৎসব করে উদ্‌যাপন করে। আট বিভাগের শিক্ষার্থী-শিক্ষকেরা নিজেদের কাজ বিক্রি করেন, দেশের নানা প্রান্ত থেকে কারিগর আসেন, আর অনুষদ শিল্পীদের দেয় জয়নুল সম্মাননা।</p>
+      <ul class="rituals" id="rituals"></ul>
+    </div>
+    <figure class="photo">
+      <img src="assets/gate-2026.jpg" width="1200" height="1500" loading="lazy" alt="২০২৬ সালের জয়নুল উৎসবে চারুকলার সাজানো গেট">
+      <figcaption data-en="The Charukala gate, Jainul Utsab 2026. Photo: Al Imran">চারুকলার গেট, জয়নুল উৎসব ২০২৬। ছবি: আল ইমরান</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band schedule" id="schedule">
+  <div class="wrap">
+    <h2 data-en="Schedule 2026">সূচি ২০২৬</h2>
+    <p class="sub" id="nextUp"></p>
+    <div class="tabs" role="tablist" id="dayTabs"></div>
+    <ol class="events" id="events"></ol>
+    <div class="places" id="places"></div>
+    <p class="note" data-en="Schedule from news reports of 27 Dec 2026 (TBS, Prothom Alo). Times may change on the day.">সূচি ২৭ ডিসেম্বর ২০২৬ এর সংবাদ থেকে (TBS, প্রথম আলো)। দিনে সময় বদলাতে পারে।</p>
+  </div>
+</section>
+
+<section class="band life" id="life">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 data-en="The life of the Shilpacharya">শিল্পাচার্যের জীবন</h2>
+      <div class="pager"><button type="button" id="lifePrev" aria-label="Previous">←</button><button type="button" id="lifeNext" aria-label="Next">→</button></div>
+    </div>
+    <p class="sub" data-en="1914 to 1976, scroll sideways like a scroll painting">১৯১৪ থেকে ১৯৭৬, পটের মতো পাশে সরিয়ে দেখুন</p>
+  </div>
+  <div class="scroller" id="lifeTrack" tabindex="0" aria-label="Timeline"></div>
+</section>
+
+<section class="band quote">
+  <div class="wrap">
+    <blockquote id="quote"></blockquote>
+    <div class="dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<section class="band years" id="years">
+  <div class="wrap">
+    <h2 data-en="Every festival since 2009">২০০৯ থেকে প্রতিটি উৎসব</h2>
+    <p class="sub" data-en="Pick a year to see who received the Zainul Award">বছর বেছে নিন, দেখুন কারা জয়নুল সম্মাননা পেয়েছেন</p>
+    <div class="yearbar scroll" id="yearBar" role="tablist"></div>
+    <article class="yearcard" id="yearCard" aria-live="polite"></article>
+    <h3 data-en="Wall of the Zainul Award">জয়নুল সম্মাননার দেয়াল</h3>
+    <div class="wall" id="wall"></div>
+    <p class="legend"><span class="k home"></span><span data-en="Bangladesh">বাংলাদেশ</span> <span class="k abroad"></span><span data-en="Abroad">বিদেশ</span></p>
+  </div>
+</section>
+
+<section class="band crafts" id="crafts">
+  <div class="wrap two">
+    <div>
+      <h2 data-en="Crafts that come to the fair">মেলায় আসে যে কারুশিল্প</h2>
+      <p data-en="Zainul saw folk art as the root of our art. Tap a dot to see what comes from where.">জয়নুল লোকশিল্পকে আমাদের শিল্পের শিকড় মনে করতেন। বিন্দুতে চাপুন, দেখুন কোন শিল্প কোথা থেকে আসে।</p>
+      <div class="craftcard" id="craftCard" aria-live="polite"></div>
+      <div class="craftlist" id="craftList"></div>
+      <p class="note" data-en="Districts are the usual home of each craft, to be checked with the artisans at the stalls. The outline is an approximate sketch.">জেলাগুলো প্রতিটি শিল্পের প্রচলিত পরিচিতি, স্টলের কারিগরদের সঙ্গে মিলিয়ে নেওয়া হবে। রেখাচিত্রটি আনুমানিক।</p>
+    </div>
+    <div class="mapbox"><svg id="map" role="img" aria-label="বাংলাদেশের আনুমানিক রেখাচিত্রে কারুশিল্পের জেলা"></svg></div>
+  </div>
+</section>
+
+<section class="band charukala" id="charukala">
+  <div class="wrap">
+    <h2 data-en="Charukala, 1948 to today">চারুকলা, ১৯৪৮ থেকে আজ</h2>
+    <p class="sub" data-en="Founded by Zainul Abedin as the first art school of the region">জয়নুল আবেদিনের হাতে গড়া এই অঞ্চলের প্রথম শিল্পশিক্ষালয়</p>
+    <ol class="steps" id="steps"></ol>
+    <h3 data-en="Eight departments">আট বিভাগ</h3>
+    <div class="depts" id="depts"></div>
+    <p class="gd" data-en="Graphic Design began as Commercial Art, led first by Patua Quamrul Hassan. It became Graphic Design in 1983. Each year's festival look, from the logo to the gate, carries this department's hand.">গ্রাফিক ডিজাইন বিভাগের শুরু কমার্শিয়াল আর্ট নামে, প্রথম দায়িত্বে পটুয়া কামরুল হাসান। ১৯৮৩ থেকে নাম গ্রাফিক ডিজাইন। প্রতি বছর লোগো থেকে গেট পর্যন্ত উৎসবের চেহারায় এই বিভাগের হাতের ছাপ।</p>
+  </div>
+</section>
+
+<section class="band gallery" id="gallery">
+  <div class="wrap">
+    <h2 data-en="Pictures from the fair">মেলার ছবি</h2>
+    <p class="sub" data-en="Photos from students and visitors will be added here">শিক্ষার্থী ও দর্শনার্থীদের তোলা ছবি এখানে যোগ হবে</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="band sketch" id="sketch">
+  <div class="wrap">
+    <h2 data-en="Ink notebook">কালির খাতা</h2>
+    <p class="sub" data-en="Zainul drew the 1943 famine with Chinese ink and brush on cheap packing paper. Try a brush line of your own.">১৯৪৩ সালের দুর্ভিক্ষ জয়নুল এঁকেছিলেন সস্তা প্যাকিং কাগজে, চীনা কালি আর তুলিতে। আপনিও একটা তুলির টান দিন।</p>
+    <div class="pad">
+      <canvas id="pad" aria-label="আঁকার খাতা"></canvas>
+      <div class="padbar">
+        <button type="button" id="padClear" data-en="Clear">মুছুন</button>
+        <button type="button" id="padRed" data-en="Red seal">লাল ছাপ</button>
+        <button type="button" id="padSave" data-en="Save picture">ছবি রাখুন</button>
+        <span class="padmsg" id="padMsg"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="mark-word big">জয়নুল উৎসব</p>
+    <p data-en="A personal tribute by Al Imran, a Charukala graduate. Not an official site of the University of Dhaka.">চারুকলার একজন প্রাক্তন শিক্ষার্থী আল ইমরানের ব্যক্তিগত শ্রদ্ধাঞ্জলি। ঢাকা বিশ্ববিদ্যালয়ের দাপ্তরিক সাইট নয়।</p>
+    <p class="srcs"><span data-en="Sources:">সূত্র:</span>
+      <a href="https://www.thedailystar.net/node/580954">Daily Star 2009</a>,
+      <a href="https://www.thedailystar.net/node/1338049">Daily Star 2016</a>,
+      <a href="https://www.thedailystar.net/node/1846393">Daily Star 2019</a>,
+      <a href="https://www.risingbd.com/amp/news/440602">RisingBD 2021</a>,
+      <a href="https://bangla.bdnews24.com/arts/d328p82hxu">bdnews24 2023</a>,
+      <a href="https://www.prothomalo.com/bangladesh/capital/nxc9xwxhpg">Prothom Alo 2024</a>,
+      <a href="https://en.banglapedia.org/index.php/Abedin,_Zainul">Banglapedia</a>,
+      <a href="https://en.wikipedia.org/wiki/Zainul_Abedin">Wikipedia</a>,
+      <a href="https://en.wikipedia.org/wiki/Faculty_of_Fine_Arts,_University_of_Dhaka">Wikipedia: Charukala</a>
+    </p>
+    <p class="small" data-en="The portrait is traced from a photo of the festival's own logo on the gate; the original artwork belongs to the Faculty of Fine Arts. Zainul Abedin's paintings are not shown, as they are still under copyright.">প্রতিকৃতিটি গেটে টানানো উৎসবের নিজস্ব লোগোর ছবি থেকে আঁকা; মূল নকশা চারুকলা অনুষদের। জয়নুল আবেদিনের চিত্রকর্ম কপিরাইটের কারণে দেখানো হয়নি।</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

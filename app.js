@@ -1,0 +1,390 @@
+{
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const BN = '০১২৩৪৫৬৭৮৯';
+const bnNum = s => String(s).replace(/\d/g, d => BN[d]);
+let lang = 'bn';
+try { if (localStorage.getItem('zu-lang') === 'en') lang = 'en'; } catch (e) {}
+const T = o => (lang === 'en' ? o.en : o.bn);
+const N = s => (lang === 'en' ? String(s) : bnNum(s));
+const ord = n => lang === 'en'
+  ? n + (['th','st','nd','rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)] || 'th')
+  : bnNum(n) + 'তম';
+
+/* ---------- data ---------- */
+const YEAR = 2026;
+const FEST_START = Date.parse('2026-12-27T10:00:00+06:00');
+const FEST_END = Date.parse('2026-12-29T19:00:00+06:00');
+
+const rituals = [
+  {bn:'সমাধিতে শ্রদ্ধা', en:'Tribute at the grave', dbn:'২৯ ডিসেম্বর সকালে, কেন্দ্রীয় মসজিদের পাশে', den:'Morning of 29 Dec, beside the Central Mosque', c:'var(--ink)'},
+  {bn:'জয়নুল মেলা', en:'The Zainul fair', dbn:'আট বিভাগের স্টল আর দেশের কারিগর', den:'Stalls of eight departments and artisans from across the country', c:'var(--red)'},
+  {bn:'শিক্ষকদের প্রদর্শনী', en:"Teachers' exhibition", dbn:'জয়নুল গ্যালারি ১ ও ২', den:'Zainul Gallery 1 and 2', c:'var(--teal)'},
+  {bn:'স্মারক বক্তৃতা', en:'Memorial lecture', dbn:'একজন শিল্প-তাত্ত্বিক বা গবেষক', den:'Given by an art historian or scholar', c:'var(--purple)'},
+  {bn:'জয়নুল সম্মাননা', en:'Zainul Award', dbn:'ক্রেস্ট ও মানপত্র, দেশি ও বিদেশি শিল্পী', den:'Crest and citation for artists from home and abroad', c:'var(--yellow)'},
+  {bn:'বকুলতলার আসর', en:'Evening at Bakultala', dbn:'শিক্ষার্থীদের গান আর নাচ', den:'Songs and dance by students', c:'var(--blue)'}
+];
+
+const stalls = {s:'10:00', e:'19:00', bn:'স্টল ও মেলা খোলা', en:'Stalls and fair open', pbn:'চারুকলা প্রাঙ্গণ', pen:'Charukala grounds'};
+const days = [
+  {d:'2026-12-27', bn:'দিন ১', en:'Day 1', wbn:'রবিবার, ২৭ ডিসেম্বর', wen:'Sunday, 27 December', ev:[
+    stalls,
+    {s:'11:00', e:'12:00', bn:'মেলা উদ্বোধন', en:'The fair opens', pbn:'লিচুতলা', pen:'Lichutola'},
+    {s:'12:00', e:'13:30', bn:'শিক্ষকদের শিল্পকর্ম প্রদর্শনী উদ্বোধন', en:"Teachers' art exhibition opens", pbn:'জয়নুল গ্যালারি ১ ও ২ · উপাচার্য অধ্যাপক এ বি এম ওবায়দুল ইসলাম, ডিন অধ্যাপক আজহারুল ইসলাম শেখ', pen:'Zainul Gallery 1 and 2 · Vice-Chancellor Prof ABM Obaidul Islam, Dean Prof Azharul Islam Sheikh'}
+  ]},
+  {d:'2026-12-28', bn:'দিন ২', en:'Day 2', wbn:'সোমবার, ২৮ ডিসেম্বর', wen:'Monday, 28 December', ev:[
+    stalls,
+    {s:'15:00', e:'17:00', bn:'জয়নুল স্মারক বক্তৃতা', en:'Zainul Memorial Lecture', pbn:'ওসমান জামাল মিলনায়তন · বক্তা জাতীয় জাদুঘরের মহাপরিচালক শেখ মনিরউদ্দিন, প্রধান অতিথি প্রকৌশলী মইনুল আবেদিন', pen:'Osman Jamal Auditorium · by National Museum DG Sheikh Moniruddin, chief guest Engr Mainul Abedin'}
+  ]},
+  {d:'2026-12-29', bn:'দিন ৩', en:'Day 3', wbn:'মঙ্গলবার, ২৯ ডিসেম্বর · জন্মদিন', wen:'Tuesday, 29 December · birthday', ev:[
+    {s:'09:30', e:'10:00', bn:'শিল্পাচার্যের সমাধিতে শ্রদ্ধা', en:"Tribute at the Shilpacharya's grave", pbn:'ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় মসজিদ প্রাঙ্গণ', pen:'Dhaka University Central Mosque grounds'},
+    stalls,
+    {s:'10:00', e:'11:30', bn:'জয়নুল সম্মাননা ২০২৬', en:'Zainul Award 2026', pbn:'অধ্যাপক ফরিদা জামান ও অধ্যাপক আবুল মনসুর', pen:'Prof Farida Zaman and Prof Abul Monsur'},
+    {s:'15:30', e:'18:00', bn:'সাংস্কৃতিক অনুষ্ঠান', en:'Cultural programme', pbn:'বকুলতলা', pen:'Bakultala'}
+  ]}
+];
+
+const life = [
+  [1914, 'কেন্দুয়ায় (তখন বৃহত্তর ময়মনসিংহ) জন্ম, ২৯ ডিসেম্বর। শৈশব কাটে ব্রহ্মপুত্রের পাড়ে।', 'Born on 29 December at Kendua, then greater Mymensingh. Grows up on the banks of the Brahmaputra.'],
+  [1933, 'কলকাতা গভর্নমেন্ট স্কুল অব আর্টে ভর্তি, পাঁচ বছরের পড়া।', 'Joins the Government School of Art, Calcutta, for five years.'],
+  [1938, 'ব্রহ্মপুত্রের জলরং সিরিজে নিখিল ভারত প্রদর্শনীতে গভর্নরের স্বর্ণপদক; আর্ট স্কুলে শিক্ষকতা শুরু।', "Wins the Governor's Gold Medal for Brahmaputra watercolours and starts teaching at the school."],
+  [1943, 'মন্বন্তরের দুর্ভিক্ষের স্কেচ: সস্তা প্যাকিং কাগজে চীনা কালি আর তুলি।', 'Draws the Bengal famine in Chinese ink and brush on cheap packing paper.'],
+  [1947, 'দেশভাগের পর ঢাকায় চলে আসা।', 'Moves to Dhaka after Partition.'],
+  [1948, 'ঢাকায় আর্ট ইনস্টিটিউট প্রতিষ্ঠা, প্রতিষ্ঠাতা অধ্যক্ষ। আজকের চারুকলার শুরু।', 'Founds the art institute in Dhaka as founding principal: the start of today’s Charukala.'],
+  [1951, 'লন্ডনের স্লেড স্কুলে দুই বছর; লোকশিল্প থেকে নিজস্ব ধারার খোঁজ।', 'Two years at the Slade School, London; turns to folk forms for a style of his own.'],
+  [1953, 'পাইন্যার মা, দুই মহিলা: গোয়াশে বাংলার মানুষ।', "Painna's Mother and Two Women, in gouache."],
+  [1959, 'সংগ্রাম: গরুর গাড়ি টানার লড়াই, তাঁর বিখ্যাত ছবি।', 'The Struggle, his famous image of a cart and bullock.'],
+  [1969, 'নবান্ন: প্রায় ৬৫ ফুট লম্বা স্ক্রল, গণঅভ্যুত্থানের উদ্‌যাপনে।', 'Nabanna, a scroll about 65 feet long, for the mass uprising.'],
+  [1970, 'মনপুরা: ঘূর্ণিঝড়ে নিহতদের স্মরণে প্রায় ৩০ ফুটের স্ক্রল।', 'Monpura, a 30-foot scroll for those killed by the cyclone.'],
+  [1975, 'সোনারগাঁয়ে লোকশিল্প জাদুঘর; ময়মনসিংহে শিল্পাচার্য জয়নুল আবেদিন সংগ্রহশালা।', 'Founds the Folk Art Museum at Sonargaon and his own museum in Mymensingh.'],
+  [1976, '২৮ মে ঢাকায় মৃত্যু; সমাহিত ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় মসজিদের পাশে।', 'Dies in Dhaka on 28 May; buried beside the Dhaka University Central Mosque.'],
+  [2009, 'বুধ গ্রহের একটি গর্তের নাম "আবেদিন"। একই বছর চারুকলায় প্রথম জয়নুল উৎসব।', 'A crater on Mercury is named Abedin. The first Jainul Utsab is held the same year.']
+];
+
+const quotes = [
+  {bn:'জয়নুল আবেদিনের শিল্পকলার সঙ্গে পরিচিত না হয়ে বাঙালি হিসেবে গড়ে ওঠা যায় না।', en:'One cannot grow up as a Bengali without knowing the art of Zainul Abedin.', cbn:'উপাচার্য নিয়াজ আহমদ খান, জয়নুল উৎসব ২০২৪', cen:'Vice-Chancellor Niaz Ahmed Khan, Jainul Utsab 2024'},
+  {bn:'তিনি যে বীজ বুনেছিলেন, তা আজ বিশাল বটগাছ।', en:'The seeds he sowed have grown into a vast banyan tree.', cbn:'আসাদুজ্জামান নূর, জয়নুল উৎসব ২০১৬ (সারকথা)', cen:'Asaduzzaman Noor, Jainul Utsab 2016'},
+  {bn:'এ ধরনের মেলায় এলে বুঝতে পারি আমরা কতটা সমৃদ্ধ।', en:'Coming to a fair like this, I see how rich we are.', cbn:'এক দর্শনার্থী, জয়নুল উৎসব ২০২৩', cen:'A visitor, Jainul Utsab 2023'},
+  {bn:'এখন তো কেউ বায়োস্কোপ দেখতে চায় না।', en:'Nobody wants to watch a bioscope any more.', cbn:'জলিল মণ্ডল, বায়োস্কোপওয়ালা, জয়নুল উৎসব ২০২৩', cen:'Jalil Mondol, bioscope man, Jainul Utsab 2023'}
+];
+
+const P = (bn, en, abroad) => ({bn, en, abroad: !!abroad});
+const years = {
+  2009: {aw:[P('সফিউদ্দিন আহমেদ','Safiuddin Ahmed'), P('কে জি সুব্রামানিয়ান','K G Subramanyan',1)], nbn:'প্রথম আয়োজন: দুই দিনের "জয়নুল উৎসব ও মেলা", শুরু ২৮ ডিসেম্বর। উদ্বোধন করেন উপাচার্য আ আ ম স আরেফিন সিদ্দিক।', nen:'The first edition: a two-day festival and fair from 28 December, opened by Vice-Chancellor AAMS Arefin Siddique.'},
+  2014: {aw:[], nbn:'জন্মশতবর্ষ, দেশজুড়ে উদ্‌যাপিত।', nen:'Birth centenary, marked across the country.'},
+  2016: {aw:[P('হাশেম খান','Hashem Khan'), P('যোগেন চৌধুরী','Jogen Chowdhury',1)], nbn:'শতবর্ষ সেমিনারের ১২টি প্রবন্ধের বই প্রকাশ, জয়নুলের দুটি আবক্ষ মূর্তি উন্মোচন। চারুকলা ভবনের ৬০ বছর।', nen:'A book of 12 centenary essays, two busts of Zainul unveiled, and 60 years of the Charukala building.'},
+  2019: {aw:[P('হামিদুজ্জামান খান','Hamiduzzaman Khan'), P('মাহমুদুল হক','Mahmudul Haque'), P('জনক ঝংকার নার্জারী','Janak Jhankar Narzary',1)], nbn:'১০৫তম জন্মবার্ষিকী, প্রতিদিন সেমিনার।', nen:'105th birthday, with a seminar every day.'},
+  2020: {aw:[P('আবুল বারক আলভী','Abul Barak Alvi'), P('একজন জাপানি শিল্পী','A Japanese artist',1)], nbn:'করোনার কারণে ভার্চুয়াল উৎসব; সম্মাননা দেওয়া হয় ২০২১ সালে। জাপানি শিল্পীর নামের বানান যাচাই চলছে।', nen:'Held online because of Covid; the awards were handed over in 2021. The Japanese artist’s name is being checked.'},
+  2021: {aw:[P('আব্দুস শাকুর শাহ','Abdus Shakoor Shah'), P('আর. শিবকুমার','R. Siva Kumar',1)], nbn:'সংস্কৃতি মন্ত্রণালয়ের সঙ্গে যৌথ আয়োজন।', nen:'Organised with the Ministry of Cultural Affairs.'},
+  2023: {aw:[P('কাজী গিয়াস উদ্দীন','Kazi Ghiyasuddin'), P('আবদুস সাত্তার','Abdus Sattar')], nbn:'চারুকলার ৭৫ বছর পূর্তি সেমিনার; বাগমারার জলিল মণ্ডলের বায়োস্কোপ।', nen:'A seminar for 75 years of Charukala, and Jalil Mondol’s bioscope from Bagmara.'},
+  2024: {aw:[P('মিজানুর রহিম','Mizanur Rahim'), P('রফিকুল আলম','Rafiqul Alam')], nbn:'১১০তম জন্মবার্ষিকী; পটচিত্র, বায়োস্কোপ, মৃৎশিল্প, বেত আর ধাতবশিল্প।', nen:'110th birthday; scroll paintings, bioscope, pottery, cane and metal work.'},
+  2026: {aw:[P('ফরিদা জামান','Farida Zaman'), P('আবুল মনসুর','Abul Monsur')], nbn:'১১২তম জন্মবার্ষিকী; প্রায় ৪০টি কারুশিল্পের স্টল।', nen:'112th birthday, with about 40 craft stalls.'}
+};
+
+const crafts = [
+  {bn:'শীতলপাটি', en:'Shital pati mats', wbn:'সিলেট ও মৌলভীবাজার', wen:'Sylhet and Moulvibazar', lon:91.77, lat:24.6, dbn:'মুর্তা বেত চিরে বোনা ঠান্ডা মাদুর।', den:'Cool mats woven from split murta cane.'},
+  {bn:'শতরঞ্জি', en:'Shatranji rugs', wbn:'রংপুর', wen:'Rangpur', lon:89.25, lat:25.75, dbn:'তাঁতে বোনা নকশাদার সুতি গালিচা।', den:'Patterned cotton rugs from the loom.'},
+  {bn:'কাঁসা-পিতলের কাজ', en:'Brass and bell metal', wbn:'ধামরাই, ঢাকা', wen:'Dhamrai, Dhaka', lon:90.21, lat:23.92, dbn:'মোম গলানো ঢালাইয়ে গড়া মূর্তি ও তৈজস।', den:'Figures and pots cast by the lost-wax method.'},
+  {bn:'কাঠের পুতুল', en:'Wooden dolls', wbn:'সোনারগাঁ, নারায়ণগঞ্জ', wen:'Sonargaon, Narayanganj', lon:90.61, lat:23.64, dbn:'রঙিন হাতে কাটা পুতুল আর ঘোড়া।', den:'Hand-carved painted dolls and horses.'},
+  {bn:'জামদানি', en:'Jamdani', wbn:'রূপগঞ্জ, নারায়ণগঞ্জ', wen:'Rupganj, Narayanganj', lon:90.52, lat:23.79, dbn:'তাঁতে বোনা সূক্ষ্ম নকশার শাড়ি।', den:'Fine figured muslin saris woven on the loom.'},
+  {bn:'মাটির টেপা পুতুল', en:'Clay pinch dolls', wbn:'টাঙ্গাইল', wen:'Tangail', lon:89.92, lat:24.25, dbn:'আঙুলে টিপে গড়া মাটির পুতুল।', den:'Clay dolls shaped by pinching.'},
+  {bn:'শোলার পুতুল', en:'Shola pith dolls', wbn:'নওগাঁ', wen:'Naogaon', lon:88.93, lat:24.8, dbn:'হালকা শোলা কেটে গড়া পুতুল ও সাজ।', den:'Dolls and decorations cut from light shola pith.'},
+  {bn:'নকশিকাঁথা', en:'Nakshi kantha', wbn:'যশোর ও জামালপুর', wen:'Jashore and Jamalpur', lon:89.21, lat:23.17, dbn:'পুরোনো কাপড়ে সুঁইয়ের ফোঁড়ে গল্প।', den:'Stories stitched into layered old cloth.'},
+  {bn:'পটচিত্র', en:'Scroll painting', wbn:'মুন্সীগঞ্জ', wen:'Munshiganj', lon:90.53, lat:23.54, dbn:'গাজীর পটের মতো গল্প বলা ছবি।', den:'Painted scrolls that tell a story, like the Gazir pot.'},
+  {bn:'শঙ্খশিল্প', en:'Conch shell craft', wbn:'শাঁখারীবাজার, পুরান ঢাকা', wen:'Shankharibazar, Old Dhaka', lon:90.41, lat:23.71, dbn:'শাঁখ কেটে বানানো চুড়ি ও অলংকার।', den:'Bangles and ornaments cut from conch shell.'},
+  {bn:'কোমর তাঁত', en:'Backstrap loom', wbn:'পার্বত্য চট্টগ্রাম', wen:'Chittagong Hill Tracts', lon:92.18, lat:22.65, dbn:'কোমরে বাঁধা তাঁতে বোনা কাপড়।', den:'Cloth woven on a loom tied at the waist.'},
+  {bn:'বায়োস্কোপ', en:'Bioscope', wbn:'বাগমারা, রাজশাহী', wen:'Bagmara, Rajshahi', lon:88.82, lat:24.57, dbn:'জলিল মণ্ডল তিন যুগের বেশি ধরে বায়োস্কোপ দেখান।', den:'Jalil Mondol has shown his bioscope for over three decades.'}
+];
+const home = {bn:'চারুকলা, ঢাকা', en:'Charukala, Dhaka', lon:90.395, lat:23.735};
+
+const outline = [[88.45,26.63],[88.9,26.3],[89.4,26.0],[89.85,25.95],[89.88,25.3],[90.6,25.2],[91.5,25.15],[92.05,25.1],[92.45,24.9],[92.25,24.3],[91.9,24.15],[91.6,24.1],[91.35,23.75],[91.2,23.3],[91.35,23.0],[91.6,22.95],[91.85,23.4],[92.25,23.7],[92.6,23.4],[92.68,22.6],[92.6,22.0],[92.4,21.3],[92.3,20.75],[91.98,21.4],[91.85,22.25],[91.55,22.55],[91.1,22.65],[90.85,22.3],[90.6,21.9],[90.2,21.85],[89.6,21.75],[89.1,21.7],[89.0,22.1],[88.95,22.6],[88.8,23.2],[88.6,23.6],[88.75,24.1],[88.15,24.45],[88.05,24.75],[88.4,25.2],[88.75,25.5],[88.15,25.85],[88.25,26.3]];
+const river = [[89.7,25.9],[89.75,24.9],[89.75,23.9],[90.25,23.55],[90.6,23.25],[90.65,22.75],[90.75,22.35]];
+
+const steps = [
+  {y:1948, bn:'সরকারি আর্ট ইনস্টিটিউট, পুরান ঢাকায়', en:'Government Art Institute, in Old Dhaka', c:'var(--red)'},
+  {y:1956, bn:'শাহবাগে মাজহারুল ইসলামের নকশার ভবন', en:"Shahbag, in Muzharul Islam's building", c:'var(--teal)'},
+  {y:1963, bn:'পূর্ব পাকিস্তান চারু ও কারুকলা মহাবিদ্যালয়', en:'East Pakistan College of Arts and Crafts', c:'var(--purple)'},
+  {y:1972, bn:'বাংলাদেশ সরকারি চারু ও কারুকলা মহাবিদ্যালয়', en:'Bangladesh Govt College of Arts and Crafts', c:'var(--yellow)'},
+  {y:1983, bn:'ঢাকা বিশ্ববিদ্যালয়ের চারুকলা ইনস্টিটিউট', en:'Institute of Fine Arts, University of Dhaka', c:'var(--blue)'},
+  {y:2008, bn:'চারুকলা অনুষদ', en:'Faculty of Fine Arts', c:'var(--red)'},
+  {y:2023, bn:'৭৫ বছর পূর্তি', en:'75 years', c:'var(--ink)'}
+];
+const depts = [
+  ['অঙ্কন ও চিত্রায়ণ','Drawing and Painting'], ['গ্রাফিক ডিজাইন','Graphic Design',1], ['প্রাচ্যকলা','Oriental Art'], ['ভাস্কর্য','Sculpture'],
+  ['মৃৎশিল্প','Ceramics'], ['কারুশিল্প','Crafts'], ['ছাপচিত্র','Printmaking'], ['শিল্পকলার ইতিহাস','History of Art']
+];
+const tiles = [
+  ['মেলার স্টল','Fair stalls'], ['লিচুতলা','Lichutola'], ['জয়নুল গ্যালারি','Zainul Gallery'],
+  ['কারিগরের হাত','Artisans at work'], ['বকুলতলার সন্ধ্যা','Evening at Bakultala'], ['মুখোশ ও পুতুল','Masks and dolls']
+];
+
+/* ---------- static text ---------- */
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (el.dataset.bn === undefined) el.dataset.bn = el.textContent;
+    el.textContent = lang === 'en' ? el.dataset.en : el.dataset.bn;
+  });
+  $('langBtn').textContent = lang === 'en' ? 'বাংলা' : 'English';
+  $('markYear').textContent = N(YEAR);
+  $('heroYear').textContent = N(YEAR);
+  document.title = lang === 'en' ? 'Jainul Utsab ' + YEAR : 'জয়নুল উৎসব ' + bnNum(YEAR);
+}
+
+/* ---------- time ---------- */
+const dhakaDate = t => new Date(t + 6 * 3600e3).toISOString().slice(0, 10);
+const at = (d, hm) => Date.parse(d + 'T' + hm + ':00+06:00');
+function fmtTime(hm) {
+  let [h, m] = hm.split(':').map(Number);
+  if (lang === 'en') {
+    const ap = h >= 12 ? 'pm' : 'am'; const hh = h % 12 || 12;
+    return hh + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap;
+  }
+  const part = h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকেল' : 'সন্ধ্যা';
+  const hh = h % 12 || 12;
+  return part + ' ' + bnNum(hh) + (m ? ':' + bnNum(String(m).padStart(2, '0')) : 'টা');
+}
+function span(ms) {
+  const m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+  if (lang === 'en') return d ? d + ' d ' + h + ' h' : h ? h + ' h ' + mm + ' min' : mm + ' min';
+  return d ? bnNum(d) + ' দিন ' + bnNum(h) + ' ঘণ্টা' : h ? bnNum(h) + ' ঘণ্টা ' + bnNum(mm) + ' মিনিট' : bnNum(mm) + ' মিনিট';
+}
+
+let dayIdx = 0, userPicked = false;
+function todayIdx(now) { return days.findIndex(d => d.d === dhakaDate(now)); }
+
+function renderStatus() {
+  const now = Date.now(), el = $('status');
+  el.className = 'status';
+  let txt;
+  if (now < FEST_START) txt = (lang === 'en' ? 'Starts in ' : 'শুরু হতে বাকি ') + span(FEST_START - now);
+  else if (now <= FEST_END) {
+    const i = todayIdx(now);
+    el.classList.add('live');
+    txt = lang === 'en' ? 'On now' + (i >= 0 ? ' · day ' + (i + 1) : '') : 'উৎসব চলছে' + (i >= 0 ? ' · আজ দিন ' + bnNum(i + 1) : '');
+  } else txt = lang === 'en' ? 'The ' + YEAR + ' festival is over · see you in ' + (YEAR + 1) : bnNum(YEAR) + ' এর উৎসব শেষ · আবার দেখা হবে ' + bnNum(YEAR + 1) + ' এ';
+  el.innerHTML = '<i></i><span></span>';
+  el.lastChild.textContent = txt;
+
+  let next = null;
+  days.forEach(d => d.ev.forEach(e => { const s = at(d.d, e.s); if (s > now && e !== stalls && (!next || s < next.s)) next = {s, e, d}; }));
+  $('nextUp').textContent = next
+    ? (lang === 'en' ? 'Next: ' + next.e.en + ', in ' + span(next.s - now) : 'পরের আয়োজন: ' + next.e.bn + ', ' + span(next.s - now) + ' পরে')
+    : (lang === 'en' ? 'All events of ' + YEAR + ' are done.' : bnNum(YEAR) + ' সালের সব আয়োজন শেষ।');
+}
+
+function renderTabs() {
+  const ti = todayIdx(Date.now());
+  $('dayTabs').innerHTML = days.map((d, i) =>
+    `<button type="button" role="tab" aria-selected="${i === dayIdx}" data-i="${i}">${T(d)}${i === ti ? `<span class="today">${lang === 'en' ? 'today' : 'আজ'}</span>` : ''}<small>${lang === 'en' ? d.wen : d.wbn}</small></button>`).join('');
+}
+function renderEvents() {
+  const now = Date.now(), d = days[dayIdx];
+  $('events').innerHTML = d.ev.map(e => {
+    const s = at(d.d, e.s), en = at(d.d, e.e);
+    const cls = now >= en ? 'done' : now >= s ? 'now' : '';
+    return `<li class="${cls}"><span class="t">${fmtTime(e.s)} – ${fmtTime(e.e)}</span><span class="n" data-now="${lang === 'en' ? 'now' : 'এখন চলছে'}">${T(e)}</span><span class="p">${lang === 'en' ? e.pen : e.pbn}</span></li>`;
+  }).join('');
+  const pl = lang === 'en' ? ['Lichutola', 'Bakultala', 'Zainul Gallery 1 and 2', 'Osman Jamal Auditorium'] : ['লিচুতলা', 'বকুলতলা', 'জয়নুল গ্যালারি ১ ও ২', 'ওসমান জামাল মিলনায়তন'];
+  $('places').innerHTML = pl.map(p => `<span>${p}</span>`).join('');
+}
+$('dayTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  dayIdx = +b.dataset.i; userPicked = true; renderTabs(); renderEvents();
+});
+
+/* ---------- rituals, life, quotes ---------- */
+function renderRituals() {
+  $('rituals').innerHTML = rituals.map(r => `<li style="--c:${r.c}"><b>${T(r)}</b><span>${lang === 'en' ? r.den : r.dbn}</span></li>`).join('');
+}
+function renderLife() {
+  $('lifeTrack').innerHTML = life.map(([y, b, e]) => `<div class="lifecard"><div class="y">${N(y)}</div><div class="rule"></div><p>${lang === 'en' ? e : b}</p></div>`).join('');
+}
+const track = $('lifeTrack');
+const stepBy = dir => { const c = track.querySelector('.lifecard'); track.scrollBy({left: dir * (c ? c.offsetWidth : 300), behavior: 'smooth'}); };
+$('lifePrev').addEventListener('click', () => stepBy(-1));
+$('lifeNext').addEventListener('click', () => stepBy(1));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); } });
+
+let qi = 0, qTimer = null;
+function renderQuote() {
+  const q = quotes[qi];
+  $('quote').innerHTML = `“${T(q)}”<cite>${lang === 'en' ? q.cen : q.cbn}</cite>`;
+  $('quoteDots').innerHTML = quotes.map((_, i) => `<button type="button" aria-label="${i + 1}" aria-current="${i === qi}" data-i="${i}"></button>`).join('');
+}
+$('quoteDots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; qi = +b.dataset.i; renderQuote(); restartQuotes(); });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function restartQuotes() { clearInterval(qTimer); if (!reduce) qTimer = setInterval(() => { qi = (qi + 1) % quotes.length; renderQuote(); }, 7000); }
+
+/* ---------- years ---------- */
+let yearSel = YEAR;
+function renderYears() {
+  const ys = []; for (let y = 2009; y <= YEAR; y++) ys.push(y);
+  $('yearBar').innerHTML = ys.map(y => `<button type="button" role="tab" class="${years[y] && years[y].aw.length ? 'has' : ''}" aria-selected="${y === yearSel}" data-y="${y}">${N(y)}</button>`).join('');
+  const d = years[yearSel], n = yearSel - 1914;
+  const ann = lang === 'en' ? ord(n) + ' birth anniversary' : ord(n) + ' জন্মবার্ষিকী';
+  let body;
+  if (d) {
+    body = (d.aw.length ? `<p><b>${lang === 'en' ? 'Zainul Award' : 'জয়নুল সম্মাননা'}</b></p><div class="who">${d.aw.map(p => `<span class="${p.abroad ? 'abroad' : 'home'}">${T(p)}</span>`).join('')}</div>` : '') + `<p>${lang === 'en' ? d.nen : d.nbn}</p>`;
+  } else {
+    body = `<p class="ask">${lang === 'en' ? 'We have not yet gathered this year. If you have photos or a souvenir booklet from it, please get in touch.' : 'এই বছরের তথ্য এখনো জোগাড় হয়নি। আপনার কাছে সে বছরের ছবি বা স্মরণিকা থাকলে জানাবেন।'}</p>`;
+  }
+  $('yearCard').innerHTML = `<div><div class="big">${N(yearSel)}</div><div class="ann">${ann}</div></div><div>${body}</div>`;
+  const bar = $('yearBar'), sel = bar.querySelector('[aria-selected=true]');
+  if (sel) bar.scrollLeft = sel.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + sel.offsetWidth / 2;
+}
+$('yearBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; yearSel = +b.dataset.y; renderYears(); });
+function renderWall() {
+  const list = [];
+  Object.keys(years).sort((a, b) => b - a).forEach(y => years[y].aw.forEach(p => list.push([y, p])));
+  $('wall').innerHTML = list.map(([y, p]) => `<span class="${p.abroad ? 'abroad' : 'home'}">${T(p)}<small>${N(y)}</small></span>`).join('');
+}
+
+/* ---------- crafts map ---------- */
+const PX = lon => (lon - 87.9) * 91, PY = lat => (26.75 - lat) * 100;
+let craftSel = 0;
+function renderMap() {
+  const svg = $('map');
+  svg.setAttribute('viewBox', '0 0 450 620');
+  const pts = outline.map(([x, y]) => PX(x).toFixed(1) + ',' + PY(y).toFixed(1)).join(' ');
+  const rv = river.map(([x, y]) => PX(x).toFixed(1) + ',' + PY(y).toFixed(1)).join(' ');
+  const pin = (c, i, cls) => {
+    const x = PX(c.lon), y = PY(c.lat), left = c.lon > 91.5;
+    return `<g class="pin ${cls}" data-i="${i}" tabindex="0" role="button" aria-label="${T(c)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${(x + (left ? -13 : 13)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}">${T(c)}</text></g>`;
+  };
+  svg.innerHTML = `<polygon class="land" points="${pts}"/><polyline class="river" points="${rv}"/>` +
+    crafts.map((c, i) => pin(c, i, i === craftSel ? 'on' : '')).join('') + pin(home, -1, 'home');
+}
+function renderCraft() {
+  const c = crafts[craftSel];
+  $('craftCard').innerHTML = `<b>${T(c)}</b><span class="where">${lang === 'en' ? c.wen : c.wbn}</span><p>${lang === 'en' ? c.den : c.dbn}</p>`;
+  $('craftList').innerHTML = crafts.map((k, i) => `<button type="button" aria-pressed="${i === craftSel}" data-i="${i}">${T(k)}</button>`).join('');
+  document.querySelectorAll('#map .pin').forEach(g => g.classList.toggle('on', +g.dataset.i === craftSel));
+}
+function pickCraft(i) { if (i >= 0 && i < crafts.length) { craftSel = i; renderCraft(); } }
+$('map').addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) pickCraft(+g.dataset.i); });
+$('map').addEventListener('keydown', e => { const g = e.target.closest('.pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickCraft(+g.dataset.i); } });
+$('craftList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickCraft(+b.dataset.i); });
+
+/* ---------- charukala, gallery ---------- */
+function renderCharukala() {
+  $('steps').innerHTML = steps.map(s => `<li style="--c:${s.c}"><b>${N(s.y)}</b><span>${T(s)}</span></li>`).join('');
+  $('depts').innerHTML = depts.map(([b, e, g]) => `<span class="${g ? 'gdx' : ''}">${lang === 'en' ? e : b}</span>`).join('');
+}
+const brush = i => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${10 + i * 7} ${70 - i * 4} C30 ${20 + i * 5}, 60 ${90 - i * 6}, ${92 - i * 3} ${30 + i * 4}" fill="none" stroke="currentColor" stroke-width="${7 + i}" stroke-linecap="round"/></svg>`;
+function renderTiles() {
+  $('tiles').innerHTML = tiles.map(([b, e], i) => `<div class="tile">${brush(i)}<span>${lang === 'en' ? e : b}<br><small>${lang === 'en' ? 'photo coming' : 'ছবি আসছে'}</small></span></div>`).join('');
+}
+
+/* ---------- hero ink trail ---------- */
+const ink = $('ink'), ictx = ink.getContext('2d');
+let drops = [], raf = 0;
+function sizeInk() { const r = ink.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); ink.width = r.width * dpr; ink.height = r.height * dpr; ictx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+const ro = new ResizeObserver(sizeInk); ro.observe(ink);
+let last = null;
+function inkColor() { return getComputedStyle(document.body).color; }
+let inkCol = inkColor();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { inkCol = inkColor(); });
+new MutationObserver(() => { inkCol = inkColor(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+ink.parentElement.addEventListener('pointermove', e => {
+  if (reduce || e.pointerType === 'touch') return;
+  const r = ink.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const sp = last ? Math.hypot(x - last.x, y - last.y) : 0;
+  drops.push({x, y, px: last ? last.x : x, py: last ? last.y : y, w: Math.max(1.5, 9 - sp * 0.15), t: performance.now(), red: Math.random() < 0.04});
+  last = {x, y};
+  if (drops.length > 260) drops.shift();
+  if (!raf) raf = requestAnimationFrame(drawInk);
+});
+ink.parentElement.addEventListener('pointerleave', () => { last = null; });
+function drawInk(now) {
+  ictx.clearRect(0, 0, ink.width, ink.height);
+  drops = drops.filter(d => now - d.t < 1800);
+  ictx.lineCap = 'round';
+  for (const d of drops) {
+    const a = 1 - (now - d.t) / 1800;
+    ictx.globalAlpha = a * 0.55;
+    ictx.strokeStyle = d.red ? '#e2362b' : inkCol;
+    ictx.lineWidth = d.w;
+    ictx.beginPath(); ictx.moveTo(d.px, d.py); ictx.lineTo(d.x, d.y); ictx.stroke();
+  }
+  ictx.globalAlpha = 1;
+  raf = drops.length ? requestAnimationFrame(drawInk) : 0;
+}
+
+/* ---------- sketch pad ---------- */
+const pad = $('pad'), pctx = pad.getContext('2d');
+let strokes = [], cur = null, red = false;
+function sizePad() {
+  const r = pad.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  pad.width = r.width * dpr; pad.height = r.height * dpr; pctx.setTransform(dpr, 0, 0, dpr, 0, 0); redrawPad();
+}
+const padRo = new ResizeObserver(sizePad); padRo.observe(pad);
+function seg(a, b, col) {
+  pctx.strokeStyle = col; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+  pctx.lineWidth = b.w; pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
+}
+function redrawPad() {
+  pctx.fillStyle = '#f7f3ea'; pctx.fillRect(0, 0, pad.width, pad.height);
+  for (const s of strokes) for (let i = 1; i < s.p.length; i++) seg(s.p[i - 1], s.p[i], s.c);
+}
+pad.addEventListener('pointerdown', e => {
+  pad.setPointerCapture && pad.setPointerCapture(e.pointerId);
+  const r = pad.getBoundingClientRect();
+  cur = {c: red ? '#d42b20' : '#141312', p: [{x: e.clientX - r.left, y: e.clientY - r.top, w: 6, t: e.timeStamp}]};
+  strokes.push(cur);
+});
+pad.addEventListener('pointermove', e => {
+  if (!cur) return;
+  const r = pad.getBoundingClientRect(), p = cur.p[cur.p.length - 1];
+  const x = e.clientX - r.left, y = e.clientY - r.top, dist = Math.hypot(x - p.x, y - p.y);
+  if (dist < 1.5) return;
+  const v = dist / Math.max(1, e.timeStamp - p.t);
+  const pr = e.pressure && e.pointerType === 'pen' ? e.pressure : 0.5;
+  const w = Math.max(1.2, Math.min(16, (14 - v * 7) * (0.5 + pr)));
+  const n = {x, y, w: p.w * 0.6 + w * 0.4, t: e.timeStamp};
+  cur.p.push(n); seg(p, n, cur.c);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => pad.addEventListener(ev, () => { cur = null; }));
+$('padClear').addEventListener('click', () => { strokes = []; redrawPad(); $('padMsg').textContent = ''; });
+$('padRed').addEventListener('click', () => {
+  red = !red;
+  $('padRed').style.background = red ? '#d42b20' : '';
+  $('padRed').style.color = red ? '#fff' : '';
+});
+$('padSave').addEventListener('click', () => {
+  try {
+    const a = document.createElement('a');
+    a.href = pad.toDataURL('image/png'); a.download = 'jainul-utsab-sketch.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('padMsg').textContent = lang === 'en' ? 'If nothing downloaded, take a screenshot instead.' : 'ডাউনলোড না হলে স্ক্রিনশট নিয়ে রাখুন।';
+  } catch (err) {
+    $('padMsg').textContent = lang === 'en' ? 'Saving is not available here; take a screenshot.' : 'এখানে সংরক্ষণ হচ্ছে না, স্ক্রিনশট নিন।';
+  }
+});
+
+/* ---------- language ---------- */
+function renderAll() {
+  applyStatic(); renderStatus(); renderTabs(); renderEvents(); renderRituals(); renderLife(); renderQuote();
+  renderYears(); renderWall(); renderMap(); renderCraft(); renderCharukala(); renderTiles();
+}
+$('langBtn').addEventListener('click', () => {
+  lang = lang === 'en' ? 'bn' : 'en';
+  try { localStorage.setItem('zu-lang', lang); } catch (e) {}
+  renderAll();
+});
+
+/* ---------- boot ---------- */
+{
+  const now = Date.now(), ti = todayIdx(now);
+  dayIdx = ti >= 0 ? ti : now > FEST_END ? days.length - 1 : 0;
+}
+renderAll();
+restartQuotes();
+setInterval(() => {
+  renderStatus();
+  const ti = todayIdx(Date.now());
+  if (!userPicked && ti >= 0 && ti !== dayIdx) { dayIdx = ti; renderTabs(); }
+  renderEvents();
+}, 30000);
+}
