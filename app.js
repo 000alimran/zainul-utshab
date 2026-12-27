@@ -18,29 +18,50 @@ const FEST_END = Date.parse('2026-12-29T19:00:00+06:00');
 
 const rituals = [
   {bn:'সমাধিতে শ্রদ্ধা', en:'Tribute at the grave', dbn:'২৯ ডিসেম্বর সকালে, কেন্দ্রীয় মসজিদের পাশে', den:'Morning of 29 Dec, beside the Central Mosque', c:'var(--ink)'},
-  {bn:'জয়নুল মেলা', en:'The Zainul fair', dbn:'আট বিভাগের স্টল আর দেশের কারিগর', den:'Stalls of eight departments and artisans from across the country', c:'var(--red)'},
+  {bn:'জয়নুল মেলা', en:'The Zainul fair', dbn:'আট বিভাগের স্টল আর দেশের কারিগর', den:'Stalls of eight departments and artisans from across the country', c:'var(--orange)'},
   {bn:'শিক্ষকদের প্রদর্শনী', en:"Teachers' exhibition", dbn:'জয়নুল গ্যালারি ১ ও ২', den:'Zainul Gallery 1 and 2', c:'var(--teal)'},
-  {bn:'স্মারক বক্তৃতা', en:'Memorial lecture', dbn:'একজন শিল্প-তাত্ত্বিক বা গবেষক', den:'Given by an art historian or scholar', c:'var(--purple)'},
+  {bn:'স্মারক বক্তৃতা', en:'Memorial lecture', dbn:'একজন শিল্প-তাত্ত্বিক বা গবেষক', den:'Given by an art historian or scholar', c:'var(--plum)'},
   {bn:'জয়নুল সম্মাননা', en:'Zainul Award', dbn:'ক্রেস্ট ও মানপত্র, দেশি ও বিদেশি শিল্পী', den:'Crest and citation for artists from home and abroad', c:'var(--yellow)'},
-  {bn:'বকুলতলার আসর', en:'Evening at Bakultala', dbn:'শিক্ষার্থীদের গান আর নাচ', den:'Songs and dance by students', c:'var(--blue)'}
+  {bn:'বকুলতলার আসর', en:'Evening at Bakultala', dbn:'শিক্ষার্থীদের গান আর নাচ', den:'Songs and dance by students', c:'var(--teal)'}
 ];
 
-const stalls = {s:'10:00', e:'19:00', bn:'স্টল ও মেলা খোলা', en:'Stalls and fair open', pbn:'চারুকলা প্রাঙ্গণ', pen:'Charukala grounds'};
+const stalls = {s:'10:00', e:'19:00', bn:'জয়নুল মেলা খোলা', en:'Zainul Fair open', pbn:'চারুকলা প্রাঙ্গণ, সকাল ১০টা থেকে সন্ধ্যা ৭টা', pen:'Charukala grounds, 10 am to 7 pm'};
+const R = (rbn, ren, bn, en, tbn, ten) => ({rbn, ren, bn, en, tbn, ten});
+const DEAN = R('সভাপতি', 'Presiding', 'অধ্যাপক ড. মো. আজহারুল ইসলাম শেখ', 'Prof Dr Md Azharul Islam Sheikh', 'ডিন, চারুকলা অনুষদ', 'Dean, Faculty of Fine Arts');
+const MAINUL = (rbn, ren) => R(rbn, ren, 'প্রকৌশলী ময়নুল আবেদিন', 'Engr Mainul Abedin', '', '');
 const days = [
-  {d:'2026-12-27', bn:'দিন ১', en:'Day 1', wbn:'রবিবার, ২৭ ডিসেম্বর', wen:'Sunday, 27 December', ev:[
+  {d:'2026-12-27', n:27, bn:'ডিসেম্বর, রবিবার', en:'December, Sunday', ev:[
     stalls,
-    {s:'11:00', e:'12:00', bn:'মেলা উদ্বোধন', en:'The fair opens', pbn:'লিচুতলা', pen:'Lichutola'},
-    {s:'12:00', e:'13:30', bn:'শিক্ষকদের শিল্পকর্ম প্রদর্শনী উদ্বোধন', en:"Teachers' art exhibition opens", pbn:'জয়নুল গ্যালারি ১ ও ২ · উপাচার্য অধ্যাপক এ বি এম ওবায়দুল ইসলাম, ডিন অধ্যাপক আজহারুল ইসলাম শেখ', pen:'Zainul Gallery 1 and 2 · Vice-Chancellor Prof ABM Obaidul Islam, Dean Prof Azharul Islam Sheikh'}
+    {s:'11:00', e:'12:00', bn:'মেলা উদ্বোধন ও পরিদর্শন', en:'The fair opens, with a walk through', pbn:'লিচুতলা, চারুকলা অনুষদ', pen:'Lichutola, Faculty of Fine Arts'},
+    {s:'12:00', e:'13:30', bn:'শিল্পকর্ম প্রদর্শনীর উদ্বোধন', en:'The art exhibition opens', pbn:'জয়নুল গ্যালারি, চারুকলা অনুষদ', pen:'Zainul Gallery, Faculty of Fine Arts', ppl:[
+      R('প্রধান অতিথি', 'Chief guest', 'অধ্যাপক ড. এ বি এম ওবায়দুল ইসলাম', 'Prof Dr ABM Obaidul Islam', 'উপাচার্য, ঢাকা বিশ্ববিদ্যালয়', 'Vice-Chancellor, University of Dhaka'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক ড. আবদুস সালাম', 'Prof Dr Abdus Salam', 'প্রো-উপাচার্য (শিক্ষা)', 'Pro-Vice-Chancellor (Academic)'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক আল-আমিন', 'Prof Al-Amin', 'কোষাধ্যক্ষ, ঢাকা বিশ্ববিদ্যালয়', 'Treasurer, University of Dhaka'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক রেজা আসাদ আল হুদা অনুপম', 'Prof Reza Asad Al Huda Anupam', 'গ্রাফিক ডিজাইন বিভাগ', 'Department of Graphic Design'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক ইসরাফিল প্রাং', 'Prof Israfil Prang', 'প্রক্টর, ঢাকা বিশ্ববিদ্যালয়', 'Proctor, University of Dhaka'),
+      DEAN]}
   ]},
-  {d:'2026-12-28', bn:'দিন ২', en:'Day 2', wbn:'সোমবার, ২৮ ডিসেম্বর', wen:'Monday, 28 December', ev:[
+  {d:'2026-12-28', n:28, bn:'ডিসেম্বর, সোমবার', en:'December, Monday', ev:[
     stalls,
-    {s:'15:00', e:'17:00', bn:'জয়নুল স্মারক বক্তৃতা', en:'Zainul Memorial Lecture', pbn:'ওসমান জামাল মিলনায়তন · বক্তা জাতীয় জাদুঘরের মহাপরিচালক শেখ মনিরউদ্দিন, প্রধান অতিথি প্রকৌশলী মইনুল আবেদিন', pen:'Osman Jamal Auditorium · by National Museum DG Sheikh Moniruddin, chief guest Engr Mainul Abedin'}
+    {s:'15:00', e:'17:00', bn:'স্মারক বক্তৃতা', en:'Memorial lecture', pbn:'ওসমান জামাল মিলনায়তন, চারুকলা অনুষদ', pen:'Osman Jamal Auditorium, Faculty of Fine Arts', ppl:[
+      R('বক্তা', 'Speaker', 'অধ্যাপক ড. শেখ মনির উদ্দিন', 'Prof Dr Sheikh Monir Uddin', 'মহাপরিচালক, বাংলাদেশ জাতীয় জাদুঘর', 'Director General, Bangladesh National Museum'),
+      MAINUL('প্রধান অতিথি', 'Chief guest'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক ড. মো. আব্দুস সাত্তার', 'Prof Dr Md Abdus Sattar', 'অনারারি অধ্যাপক, প্রাচ্যকলা বিভাগ', 'Honorary Professor, Oriental Art'),
+      R('বিশেষ অতিথি', 'Special guest', 'অধ্যাপক আবুল মনসুর', 'Prof Abul Monsur', 'শিল্পী, লেখক ও শিল্প সমালোচক', 'Artist, writer and art critic'),
+      DEAN]}
   ]},
-  {d:'2026-12-29', bn:'দিন ৩', en:'Day 3', wbn:'মঙ্গলবার, ২৯ ডিসেম্বর · জন্মদিন', wen:'Tuesday, 29 December · birthday', ev:[
-    {s:'09:30', e:'10:00', bn:'শিল্পাচার্যের সমাধিতে শ্রদ্ধা', en:"Tribute at the Shilpacharya's grave", pbn:'ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় মসজিদ প্রাঙ্গণ', pen:'Dhaka University Central Mosque grounds'},
+  {d:'2026-12-29', n:29, bn:'ডিসেম্বর, মঙ্গলবার', en:'December, Tuesday', ev:[
+    {s:'09:30', e:'10:00', bn:'শিল্পাচার্যের সমাধিতে পুষ্পস্তবক অর্পণ', en:"Wreaths at the Shilpacharya's grave", pbn:'ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় মসজিদ প্রাঙ্গণ', pen:'Dhaka University Central Mosque grounds'},
     stalls,
-    {s:'10:00', e:'11:30', bn:'জয়নুল সম্মাননা ২০২৬', en:'Zainul Award 2026', pbn:'অধ্যাপক ফরিদা জামান ও অধ্যাপক আবুল মনসুর', pen:'Prof Farida Zaman and Prof Abul Monsur'},
-    {s:'15:30', e:'18:00', bn:'সাংস্কৃতিক অনুষ্ঠান', en:'Cultural programme', pbn:'বকুলতলা', pen:'Bakultala'}
+    {s:'10:00', e:'12:00', bn:'জয়নুল সম্মাননা প্রদান অনুষ্ঠান', en:'Zainul Award ceremony', pbn:'চারুকলা অনুষদ', pen:'Faculty of Fine Arts', ppl:[
+      R('সম্মাননাপ্রাপ্ত শিল্পী', 'Award recipient', 'অধ্যাপক ড. ফরিদা জামান', 'Prof Dr Farida Zaman', 'সংখ্যাতিরিক্ত অধ্যাপক, অঙ্কন ও চিত্রায়ণ বিভাগ', 'Supernumerary Professor, Drawing and Painting'),
+      R('সম্মাননাপ্রাপ্ত শিল্পী', 'Award recipient', 'অধ্যাপক আবুল মনসুর', 'Prof Abul Monsur', 'শিল্পী, লেখক ও শিল্প সমালোচক', 'Artist, writer and art critic'),
+      R('প্রধান অতিথি', 'Chief guest', 'অধ্যাপক ড. মোহাম্মদ আলমোজাদ্দেদী আলফেছানী', 'Prof Dr Mohammad Almojaddedi Alfesani', 'প্রো-উপাচার্য (প্রশাসন), ঢাকা বিশ্ববিদ্যালয়', 'Pro-Vice-Chancellor (Administration)'),
+      MAINUL('বিশেষ অতিথি', 'Special guest'),
+      R('বিশেষ অতিথি', 'Special guest', 'জনাব মো. মহসিন হাবিব চৌধুরী', 'Md Mohsin Habib Chowdhury', 'সিইও ও ব্যবস্থাপনা পরিচালক, বার্জার পেইন্টস বাংলাদেশ লিমিটেড', 'CEO and MD, Berger Paints Bangladesh Ltd'),
+      R('বিশেষ অতিথি', 'Special guest', 'জনাব কাজী মাহবুবুল আলম', 'Kazi Mahbubul Alam', 'পরিচালক, বাংলাদেশ লোক ও কারুশিল্প ফাউন্ডেশন, সোনারগাঁও', 'Director, Bangladesh Folk Arts and Crafts Foundation, Sonargaon'),
+      DEAN]},
+    {s:'15:30', e:'18:00', bn:'সাংস্কৃতিক অনুষ্ঠান', en:'Cultural programme', pbn:'পরিবেশনায় চারুকলা অনুষদের বর্তমান ও প্রাক্তন শিক্ষার্থীরা', pen:'By present and former students of the faculty'}
   ]}
 ];
 
@@ -101,12 +122,12 @@ const outline = [[88.45,26.63],[88.9,26.3],[89.4,26.0],[89.85,25.95],[89.88,25.3
 const river = [[89.7,25.9],[89.75,24.9],[89.75,23.9],[90.25,23.55],[90.6,23.25],[90.65,22.75],[90.75,22.35]];
 
 const steps = [
-  {y:1948, bn:'সরকারি আর্ট ইনস্টিটিউট, পুরান ঢাকায়', en:'Government Art Institute, in Old Dhaka', c:'var(--red)'},
+  {y:1948, bn:'সরকারি আর্ট ইনস্টিটিউট, পুরান ঢাকায়', en:'Government Art Institute, in Old Dhaka', c:'var(--orange)'},
   {y:1956, bn:'শাহবাগে মাজহারুল ইসলামের নকশার ভবন', en:"Shahbag, in Muzharul Islam's building", c:'var(--teal)'},
-  {y:1963, bn:'পূর্ব পাকিস্তান চারু ও কারুকলা মহাবিদ্যালয়', en:'East Pakistan College of Arts and Crafts', c:'var(--purple)'},
+  {y:1963, bn:'পূর্ব পাকিস্তান চারু ও কারুকলা মহাবিদ্যালয়', en:'East Pakistan College of Arts and Crafts', c:'var(--plum)'},
   {y:1972, bn:'বাংলাদেশ সরকারি চারু ও কারুকলা মহাবিদ্যালয়', en:'Bangladesh Govt College of Arts and Crafts', c:'var(--yellow)'},
-  {y:1983, bn:'ঢাকা বিশ্ববিদ্যালয়ের চারুকলা ইনস্টিটিউট', en:'Institute of Fine Arts, University of Dhaka', c:'var(--blue)'},
-  {y:2008, bn:'চারুকলা অনুষদ', en:'Faculty of Fine Arts', c:'var(--red)'},
+  {y:1983, bn:'ঢাকা বিশ্ববিদ্যালয়ের চারুকলা ইনস্টিটিউট', en:'Institute of Fine Arts, University of Dhaka', c:'var(--teal)'},
+  {y:2008, bn:'চারুকলা অনুষদ', en:'Faculty of Fine Arts', c:'var(--orange)'},
   {y:2023, bn:'৭৫ বছর পূর্তি', en:'75 years', c:'var(--ink)'}
 ];
 const depts = [
@@ -177,17 +198,16 @@ function renderStatus() {
 function renderTabs() {
   const ti = todayIdx(Date.now());
   $('dayTabs').innerHTML = days.map((d, i) =>
-    `<button type="button" role="tab" aria-selected="${i === dayIdx}" data-i="${i}">${T(d)}${i === ti ? `<span class="today">${lang === 'en' ? 'today' : 'আজ'}</span>` : ''}<small>${lang === 'en' ? d.wen : d.wbn}</small></button>`).join('');
+    `<button type="button" role="tab" aria-selected="${i === dayIdx}" data-i="${i}"><span class="dn">${N(d.n)}</span>${T(d)}${i === ti ? `<span class="today">${lang === 'en' ? 'today' : 'আজ'}</span>` : ''}<small>${lang === 'en' ? 'Day ' + (i + 1) : 'দিন ' + bnNum(i + 1)}</small></button>`).join('');
 }
 function renderEvents() {
   const now = Date.now(), d = days[dayIdx];
   $('events').innerHTML = d.ev.map(e => {
     const s = at(d.d, e.s), en = at(d.d, e.e);
     const cls = now >= en ? 'done' : now >= s ? 'now' : '';
-    return `<li class="${cls}"><span class="t">${fmtTime(e.s)} – ${fmtTime(e.e)}</span><span class="n" data-now="${lang === 'en' ? 'now' : 'এখন চলছে'}">${T(e)}</span><span class="p">${lang === 'en' ? e.pen : e.pbn}</span></li>`;
+    const ppl = e.ppl ? `<div class="ppl">${e.ppl.map(p => `<div><em>${lang === 'en' ? p.ren : p.rbn}</em>${T(p)}${(lang === 'en' ? p.ten : p.tbn) ? `<small>${lang === 'en' ? p.ten : p.tbn}</small>` : ''}</div>`).join('')}</div>` : '';
+    return `<li class="${cls}"><span class="t">${fmtTime(e.s)}</span><span class="n" data-now="${lang === 'en' ? 'now' : 'এখন চলছে'}">${T(e)}</span><span class="p">${lang === 'en' ? e.pen : e.pbn}</span>${ppl}</li>`;
   }).join('');
-  const pl = lang === 'en' ? ['Lichutola', 'Bakultala', 'Zainul Gallery 1 and 2', 'Osman Jamal Auditorium'] : ['লিচুতলা', 'বকুলতলা', 'জয়নুল গ্যালারি ১ ও ২', 'ওসমান জামাল মিলনায়তন'];
-  $('places').innerHTML = pl.map(p => `<span>${p}</span>`).join('');
 }
 $('dayTabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -272,9 +292,8 @@ function renderCharukala() {
   $('steps').innerHTML = steps.map(s => `<li style="--c:${s.c}"><b>${N(s.y)}</b><span>${T(s)}</span></li>`).join('');
   $('depts').innerHTML = depts.map(([b, e, g]) => `<span class="${g ? 'gdx' : ''}">${lang === 'en' ? e : b}</span>`).join('');
 }
-const brush = i => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${10 + i * 7} ${70 - i * 4} C30 ${20 + i * 5}, 60 ${90 - i * 6}, ${92 - i * 3} ${30 + i * 4}" fill="none" stroke="currentColor" stroke-width="${7 + i}" stroke-linecap="round"/></svg>`;
 function renderTiles() {
-  $('tiles').innerHTML = tiles.map(([b, e], i) => `<div class="tile">${brush(i)}<span>${lang === 'en' ? e : b}<br><small>${lang === 'en' ? 'photo coming' : 'ছবি আসছে'}</small></span></div>`).join('');
+  $('tiles').innerHTML = tiles.map(([b, e]) => `<div class="tile"><svg viewBox="0 0 80 200" aria-hidden="true"><use href="#sprig"/></svg><span>${lang === 'en' ? e : b}<br><small>${lang === 'en' ? 'photo coming' : 'ছবি আসছে'}</small></span></div>`).join('');
 }
 
 /* ---------- hero ink trail ---------- */
@@ -304,7 +323,7 @@ function drawInk(now) {
   for (const d of drops) {
     const a = 1 - (now - d.t) / 1800;
     ictx.globalAlpha = a * 0.55;
-    ictx.strokeStyle = d.red ? '#e2362b' : inkCol;
+    ictx.strokeStyle = d.red ? '#ec6a24' : inkCol;
     ictx.lineWidth = d.w;
     ictx.beginPath(); ictx.moveTo(d.px, d.py); ictx.lineTo(d.x, d.y); ictx.stroke();
   }
@@ -325,13 +344,13 @@ function seg(a, b, col) {
   pctx.lineWidth = b.w; pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
 }
 function redrawPad() {
-  pctx.fillStyle = '#f7f3ea'; pctx.fillRect(0, 0, pad.width, pad.height);
+  pctx.fillStyle = '#fbf6ea'; pctx.fillRect(0, 0, pad.width, pad.height);
   for (const s of strokes) for (let i = 1; i < s.p.length; i++) seg(s.p[i - 1], s.p[i], s.c);
 }
 pad.addEventListener('pointerdown', e => {
   pad.setPointerCapture && pad.setPointerCapture(e.pointerId);
   const r = pad.getBoundingClientRect();
-  cur = {c: red ? '#d42b20' : '#141312', p: [{x: e.clientX - r.left, y: e.clientY - r.top, w: 6, t: e.timeStamp}]};
+  cur = {c: red ? '#ec6a24' : '#3d1730', p: [{x: e.clientX - r.left, y: e.clientY - r.top, w: 6, t: e.timeStamp}]};
   strokes.push(cur);
 });
 pad.addEventListener('pointermove', e => {
@@ -349,7 +368,7 @@ pad.addEventListener('pointermove', e => {
 $('padClear').addEventListener('click', () => { strokes = []; redrawPad(); $('padMsg').textContent = ''; });
 $('padRed').addEventListener('click', () => {
   red = !red;
-  $('padRed').style.background = red ? '#d42b20' : '';
+  $('padRed').style.background = red ? '#ec6a24' : '';
   $('padRed').style.color = red ? '#fff' : '';
 });
 $('padSave').addEventListener('click', () => {
