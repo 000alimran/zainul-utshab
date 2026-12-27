@@ -386,6 +386,150 @@ function drawInk(now) {
   raf = drops.length ? requestAnimationFrame(drawInk) : 0;
 }
 
+/* ---------- campus map ---------- */
+const places = [
+  {k:'gate', x:400, y:466, bn:'প্রধান ফটক', en:'Main gate', dbn:'উৎসবের সাজানো গেট দিয়েই মেলায় ঢোকা। এ বছর গেটের মাথায় জয়নুলের প্রতিকৃতি আর লোগো।', den:"Everyone enters the fair through the decorated gate. This year Zainul's portrait and the logo sit on top.", ph:'gate-2026.jpg'},
+  {k:'bust', x:400, y:408, bn:'জয়নুলের আবক্ষ মূর্তি', en:"Zainul's bust", dbn:'উৎসবের দিনগুলোতে মূর্তির পাদদেশ ফুলে ঢেকে যায়।', den:'During the festival the base is covered in flowers.', ph:'bust.jpg'},
+  {k:'pond', x:230, y:395, bn:'গোল পুকুর', en:'The round pond', dbn:'মাজহারুল ইসলামের নকশার অংশ এই গোল পুকুর; চারপাশে বসার জায়গা।', den:"The round pond is part of Muzharul Islam's design, with places to sit around it."},
+  {k:'bakul', x:320, y:290, bn:'বকুলতলা', en:'Bakultala', dbn:'চারুকলার প্রাণকেন্দ্র। এ বছরের উৎসব-মঞ্চের নকশা বকুলগাছ ঘিরেই।', den:"The heart of Charukala. This year's festival stage is designed around the bakul tree.", ph:'stage-night.jpg'},
+  {k:'main', x:570, y:294, bn:'মূল ভবন ও উঠান', en:'Main building and courtyard', dbn:'উঠান ঘিরে জোড়া লাগানো ভবন, স্টুডিও আর ক্লাসঘর। স্থপতি মাজহারুল ইসলাম।', den:'Linked blocks around a courtyard, with studios and classrooms. Architect: Muzharul Islam.'},
+  {k:'gallery', x:190, y:223, bn:'জয়নুল গ্যালারি', en:'Zainul Gallery', dbn:'শিক্ষকবৃন্দের শিল্পকর্ম ও গবেষণা পোস্টার প্রদর্শনী এখানে।', den:"The teachers' artwork and research poster exhibition is here.", ph:'exhibition.jpg', m:'জয়নুল গ্যালারি'},
+  {k:'aud', x:640, y:115, bn:'ওসমান জামাল মিলনায়তন', en:'Osman Jamal Auditorium', dbn:'স্মারক বক্তৃতা হয় এখানে।', den:'The memorial lecture is held here.', m:'ওসমান জামাল'},
+  {k:'lichu', x:185, y:108, bn:'লিচুতলা', en:'Lichutola', dbn:'লিচুগাছের ছায়ায় মেলার উদ্বোধন।', den:'The fair opens in the shade of the lychee trees.', m:'লিচুতলা'},
+  {k:'stalls', x:620, y:457, bn:'কারুশিল্পের স্টল', en:'Craft stalls', dbn:'মাটির হাঁড়ি, পুতুল, মুখোশ, সিরামিক আর আরও অনেক কিছু।', den:'Clay pots, toys, masks, ceramics and much more.', ph:'pots.jpg', m:'চারুকলা প্রাঙ্গণ'},
+  {k:'mosque', x:760, y:42, bn:'শিল্পাচার্যের সমাধি', en:"The Shilpacharya's grave", dbn:'মানচিত্রের বাইরে, ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় মসজিদের পাশে। শেষ দিন সকালে পুষ্পস্তবক।', den:'Off the map, beside the Dhaka University Central Mosque. Wreaths on the last morning.', m:'কেন্দ্রীয় মসজিদ'}
+];
+let placeSel = 0;
+function placeEvents(m) {
+  if (!m) return [];
+  const out = [];
+  days.forEach((d, i) => d.ev.forEach(e => { if ((e.pbn || '').includes(m)) out.push({d, i, e}); }));
+  return out;
+}
+function renderCampus() {
+  $('roadLbl').textContent = lang === 'en' ? 'Shahbag to TSC road' : 'শাহবাগ–টিএসসি সড়ক';
+  $('mmPins').innerHTML = places.map((p, i) => `<g class="mm-pin${i === placeSel ? ' on' : ''}" data-i="${i}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${T(p)}"><circle class="pulse" r="16"/><circle r="11"/><text y="4" text-anchor="middle">${N(i + 1)}</text></g>`).join('');
+  const p = places[placeSel], evs = placeEvents(p.m);
+  const evHtml = p.k === 'stalls' ? `<li>${lang === 'en' ? 'Every day, 10 am to 7 pm' : 'প্রতিদিন সকাল ১০টা থেকে সন্ধ্যা ৭টা'}</li>`
+    : evs.filter(x => x.e !== stalls).map(x => `<li><b>${lang === 'en' ? x.d.n + ' Dec' : bnNum(x.d.n) + ' ডিসেম্বর'}, ${fmtTime(x.e.s)}</b> ${T(x.e)}</li>`).join('');
+  $('mmCard').innerHTML = `${p.ph ? `<img src="assets/${p.ph}" alt="" loading="lazy">` : ''}<div><small>${N(placeSel + 1)}</small><h3>${T(p)}</h3><p>${lang === 'en' ? p.den : p.dbn}</p>${evHtml ? `<ul>${evHtml}</ul>` : ''}</div>`;
+  $('mmList').innerHTML = places.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === placeSel}">${N(i + 1)}. ${T(p)}</button>`).join('');
+}
+function pickPlace(i) { placeSel = i; renderCampus(); }
+$('mmPins').addEventListener('click', e => { const g = e.target.closest('.mm-pin'); if (g) pickPlace(+g.dataset.i); });
+$('mmPins').addEventListener('keydown', e => { const g = e.target.closest('.mm-pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickPlace(+g.dataset.i); } });
+$('mmList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickPlace(+b.dataset.i); });
+
+/* ---------- bioscope ---------- */
+const calls = [
+  ['দেখো দেখো, রং-বেরঙের হাঁড়ি দেখো!', 'Look, look, pots of every colour!'],
+  ['এই দেখো মুখোশ, মালা আর আলপনা!', 'Here come masks, beads and alpana!'],
+  ['দেখো দেখো, মাটির ঘোড়া, মাটির হাতি!', 'Look, look, clay horses and clay elephants!'],
+  ['এই দেখো সিরামিকের ফুলদানি সারি সারি!', 'Here are ceramic vases in rows and rows!'],
+  ['দেখো দেখো, টেরাকোটার ধ্যানী মূর্তি!', 'Look, look, a terracotta figure lost in thought!'],
+  ['আর এই দেখো, চারুকলার সাজানো গেট!', 'And here, the decorated Charukala gate!']
+];
+let bioIdx = 0;
+function renderBio() {
+  $('bioReel').innerHTML = photos.map(p => `<img src="assets/${p.f}" alt="${lang === 'en' ? p.en : p.bn}" loading="lazy">`).join('');
+  bioShow();
+}
+function bioShow() {
+  $('bioReel').style.transform = `translateX(${-bioIdx * 100}%)`;
+  $('bioCall').textContent = calls[bioIdx][lang === 'en' ? 1 : 0];
+  $('bioCount').textContent = N(bioIdx + 1) + ' / ' + N(photos.length);
+}
+function bioGo(d) { bioIdx = (bioIdx + d + photos.length) % photos.length; bioShow(); }
+$('bioPrev').addEventListener('click', () => bioGo(-1));
+$('bioNext').addEventListener('click', () => bioGo(1));
+(function crank() {
+  const c = $('bioCrank'); let ang = 0, acc = 0, last = null, moved = false;
+  const centre = () => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  c.addEventListener('pointerdown', e => { c.setPointerCapture(e.pointerId); const [x, y] = centre(); last = Math.atan2(e.clientY - y, e.clientX - x); moved = false; });
+  c.addEventListener('pointermove', e => {
+    if (last === null) return;
+    const [x, y] = centre(), a = Math.atan2(e.clientY - y, e.clientX - x);
+    let d = a - last; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    last = a; ang += d; acc += d; if (Math.abs(d) > .02) moved = true;
+    c.style.setProperty('--a', ang + 'rad');
+    if (acc > Math.PI * 1.4) { acc = 0; bioGo(1); } else if (acc < -Math.PI * 1.4) { acc = 0; bioGo(-1); }
+  });
+  const end = () => { if (last !== null && !moved) { ang += Math.PI * 2; c.style.setProperty('--a', ang + 'rad'); bioGo(1); } last = null; acc = 0; };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', () => { last = null; });
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); ang += Math.PI * 2; c.style.setProperty('--a', ang + 'rad'); bioGo(1); } if (e.key === 'ArrowLeft') bioGo(-1); });
+})();
+
+/* ---------- colour a motif ---------- */
+const PAL = ['#3f0224', '#f16322', '#2b938c', '#ae2d53', '#f1bd36', '#f0ead7', '#ffffff'];
+function petals(n, r1, r2, w) { let s = ''; for (let i = 0; i < n; i++) { const a = i * 360 / n; s += `<path class="r" d="M150 ${150 - r1} Q${150 + w} ${150 - (r1 + r2) / 2} 150 ${150 - r2} Q${150 - w} ${150 - (r1 + r2) / 2} 150 ${150 - r1}Z" transform="rotate(${a} 150 150)"/>`; } return s; }
+const arts = [
+  {bn:'রোসেট', en:'Rosette', svg: () => `<circle class="r" cx="150" cy="150" r="140"/><circle class="r" cx="150" cy="150" r="118"/>${petals(16, 80, 116, 16)}<circle class="r" cx="150" cy="150" r="80"/><circle class="r" cx="150" cy="150" r="58"/><path class="r" d="M150 102 L196 150 L150 198 L104 150Z"/><path class="r" d="M150 126 L174 150 L150 174 L126 150Z"/><circle class="r" cx="150" cy="150" r="9"/>`},
+  {bn:'মাছ', en:'Fish', svg: () => `<path class="r" d="M40 150 C80 80 190 70 240 150 C190 230 80 220 40 150Z"/><path class="r" d="M236 150 L290 102 L276 150 L290 198Z"/><path class="r" d="M120 96 C130 70 160 64 180 84 Z"/><path class="r" d="M120 204 C130 230 160 236 180 216 Z"/><path class="r" d="M100 92 C112 130 112 170 100 208 L130 214 C140 172 140 128 130 88Z"/><path class="r" d="M160 86 C172 128 172 172 160 214 L186 206 C196 170 196 130 186 94Z"/><circle class="r" cx="76" cy="140" r="14"/><circle class="r" cx="76" cy="140" r="6"/>`},
+  {bn:'পাখি', en:'Bird', svg: () => `<path class="r" d="M70 170 C70 110 130 90 180 120 C220 145 250 150 290 120 C270 190 220 220 160 222 C110 224 70 210 70 170Z"/><path class="r" d="M120 150 C150 120 210 130 230 160 C200 190 150 190 120 150Z"/><circle class="r" cx="80" cy="110" r="36"/><circle class="r" cx="72" cy="104" r="10"/><path class="r" d="M46 112 L18 120 L46 126Z"/><path class="r" d="M140 222 L132 262 M170 220 L176 262" fill="none"/><circle class="r" cx="30" cy="70" r="12"/>`}
+];
+let artSel = 0, paint = 1, fills = {};
+function renderColour() {
+  $('clPick').innerHTML = arts.map((a, i) => `<button type="button" role="tab" aria-selected="${i === artSel}" data-i="${i}">${T(a)}</button>`).join('');
+  $('clSw').innerHTML = PAL.map((c, i) => `<button type="button" style="--sw:${c}" data-i="${i}" aria-pressed="${i === paint}" aria-label="${c}"></button>`).join('');
+  drawArt();
+}
+function drawArt() {
+  const art = $('clArt'); art.innerHTML = arts[artSel].svg();
+  const f = fills[artSel] || {};
+  art.querySelectorAll('.r').forEach((el, i) => { el.dataset.i = i; el.setAttribute('fill', el.getAttribute('fill') === 'none' ? 'none' : (f[i] || '#ffffff')); el.setAttribute('stroke', '#3d1730'); el.setAttribute('stroke-width', '3'); el.setAttribute('stroke-linejoin', 'round'); el.setAttribute('stroke-linecap', 'round'); });
+}
+$('clPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { artSel = +b.dataset.i; renderColour(); } });
+$('clSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { paint = +b.dataset.i; renderColour(); } });
+$('clArt').addEventListener('click', e => {
+  const el = e.target.closest('.r'); if (!el || el.getAttribute('fill') === 'none') return;
+  (fills[artSel] = fills[artSel] || {})[el.dataset.i] = PAL[paint]; el.setAttribute('fill', PAL[paint]);
+});
+$('clReset').addEventListener('click', () => { fills[artSel] = {}; drawArt(); });
+$('clRandom').addEventListener('click', () => {
+  const f = fills[artSel] = {}, n = $('clArt').querySelectorAll('.r').length;
+  for (let i = 0; i < n; i++) f[i] = PAL[(i * 3 + artSel + Math.floor(Math.random() * 2)) % 6];
+  drawArt();
+});
+$('clSave').addEventListener('click', () => {
+  const svg = new XMLSerializer().serializeToString($('clArt')).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" ');
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 1000; const x = c.getContext('2d');
+    x.fillStyle = '#faf5ea'; x.fillRect(0, 0, 1000, 1000); x.drawImage(img, 50, 50, 900, 900);
+    const a = document.createElement('a'); a.download = 'joynul-utshab-motif.png'; a.href = c.toDataURL('image/png'); a.click();
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+});
+
+/* ---------- quiz ---------- */
+const quiz = [
+  {q:['জয়নুল আবেদিনের জন্মদিন কবে?', "When is Zainul Abedin's birthday?"], o:[['২৯ ডিসেম্বর','29 December'],['২১ ফেব্রুয়ারি','21 February'],['১৪ এপ্রিল','14 April'],['২৮ মে','28 May']], a:0, x:['এই দিন ঘিরেই প্রতি বছর জয়নুল উৎসব হয়।','The festival is held around this day every year.']},
+  {q:['কোন উপাধিতে তিনি পরিচিত?', 'By what title is he known?'], o:[['শিল্পাচার্য','Shilpacharya'],['পটুয়া','Patua'],['কবিগুরু','Kobiguru'],['জাতীয় কবি','National Poet']], a:0, x:['শিল্পাচার্য মানে শিল্পের গুরু। পটুয়া উপাধি কামরুল হাসানের।','Shilpacharya means master of art. Patua was Quamrul Hassan.']},
+  {q:['কোন বছরের দুর্ভিক্ষের স্কেচ তাঁকে খ্যাতি এনে দেয়?', 'Sketches of which year\'s famine made him famous?'], o:[['১৯৪৩','1943'],['১৯৪৭','1947'],['১৯৭৪','1974'],['১৯৫২','1952']], a:0, x:['সস্তা প্যাকিং কাগজে চীনা কালি আর তুলিতে আঁকা।','Drawn in Chinese ink and brush on cheap packing paper.']},
+  {q:['আজকের চারুকলার যাত্রা শুরু কোন সালে?', 'In which year did today\'s Charukala begin?'], o:[['১৯৪৮','1948'],['১৯৫৬','1956'],['১৯৭১','1971'],['১৯৮৩','1983']], a:0, x:['পুরান ঢাকায় সরকারি আর্ট ইনস্টিটিউট হিসেবে, জয়নুলের হাতে।','As the Government Art Institute in Old Dhaka, under Zainul.']},
+  {q:['১৯৬৯ সালে আঁকা প্রায় ৬৫ ফুটের স্ক্রলের নাম কী?', 'What is the roughly 65-foot scroll he painted in 1969?'], o:[['নবান্ন','Nabanna'],['মনপুরা','Monpura'],['সংগ্রাম','The Struggle'],['পাইন্যার মা',"Painna's Mother"]], a:0, x:['মনপুরা ১৯৭০-এর ঘূর্ণিঝড় নিয়ে, প্রায় ৩০ ফুট।','Monpura is about the 1970 cyclone, about 30 feet.']},
+  {q:['সোনারগাঁয়ে তিনি কী গড়ে তোলেন?', 'What did he set up at Sonargaon?'], o:[['লোকশিল্প জাদুঘর','A folk art museum'],['আর্ট কলেজ','An art college'],['ছাপাখানা','A printing press'],['চিড়িয়াখানা','A zoo']], a:0, x:['১৯৭৫ সালে; লোকশিল্পকে তিনি আমাদের শিল্পের শিকড় মনে করতেন।','In 1975; he saw folk art as the root of our art.']},
+  {q:['চারুকলার মূল ভবনের স্থপতি কে?', 'Who was the architect of the Charukala main building?'], o:[['মাজহারুল ইসলাম','Muzharul Islam'],['লুই কান','Louis Kahn'],['ফজলুর রহমান খান','Fazlur Rahman Khan'],['হামিদুর রহমান','Hamidur Rahman']], a:0, x:['উঠান, বারান্দা আর গোল পুকুরের এই ভবন শেষ হয় পঞ্চাশের দশকে।','The building with courtyards, verandahs and a round pond was finished in the 1950s.']},
+  {q:['প্রথম জয়নুল উৎসব হয় কোন সালে?', 'When was the first Jainul Utsab?'], o:[['২০০৯','2009'],['১৯৯৮','1998'],['২০১৪','2014'],['২০২০','2020']], a:0, x:['সেই থেকে প্রায় প্রতি বছর, এবার ১১২তম জন্মবার্ষিকী।','Almost every year since; this year is the 112th birthday.']}
+];
+let qOrder = [], qzI = 0, qScore = 0, qPicked = null, qOpts = [];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quizStart() { qOrder = shuffle(quiz.map((_, i) => i)); qzI = 0; qScore = 0; quizNext(); }
+function quizNext() { qPicked = null; if (qzI < qOrder.length) qOpts = shuffle([0, 1, 2, 3]); renderQuiz(); }
+function renderQuiz() {
+  const L = lang === 'en' ? 1 : 0, el = $('quiz');
+  if (qzI >= qOrder.length) {
+    const n = qOrder.length, t = qScore === n ? ['শিল্পাচার্যের যোগ্য শিষ্য!', "A worthy pupil of the Shilpacharya!"] : qScore >= n / 2 ? ['চারুকলার আঙিনা আপনার চেনা।', 'You know the Charukala grounds well.'] : ['মেলায় একবার ঘুরে আসুন, আবার খেলুন।', 'Take a walk round the fair and play again.'];
+    el.innerHTML = `<h3>${lang === 'en' ? 'Zainul quiz' : 'জয়নুল কুইজ'}</h3><p class="qz-score">${N(qScore)} / ${N(n)}</p><p>${t[L]}</p><button type="button" class="btn" id="qzAgain">${lang === 'en' ? 'Play again' : 'আবার খেলুন'}</button>`;
+    $('qzAgain').onclick = quizStart; return;
+  }
+  const q = quiz[qOrder[qzI]];
+  el.innerHTML = `<h3>${lang === 'en' ? 'Zainul quiz' : 'জয়নুল কুইজ'}</h3><div class="qz-bar"><i style="width:${qzI / qOrder.length * 100}%"></i></div><p class="qz-n">${lang === 'en' ? 'Question ' + (qzI + 1) + ' of ' + qOrder.length : 'প্রশ্ন ' + bnNum(qzI + 1) + ' / ' + bnNum(qOrder.length)}</p><p class="qz-q">${q.q[L]}</p><div class="qz-o">${qOpts.map(k => `<button type="button" data-k="${k}" class="${qPicked === null ? '' : k === q.a ? 'ok' : k === qPicked ? 'no' : ''}" ${qPicked === null ? '' : 'disabled'}>${q.o[k][L]}</button>`).join('')}</div>${qPicked === null ? '' : `<p class="qz-x">${qPicked === q.a ? (lang === 'en' ? 'Right! ' : 'ঠিক! ') : (lang === 'en' ? 'Not quite. ' : 'হলো না। ')}${q.x[L]}</p><button type="button" class="btn" id="qzNext">${qzI + 1 < qOrder.length ? (lang === 'en' ? 'Next' : 'পরের প্রশ্ন') : (lang === 'en' ? 'See score' : 'ফল দেখুন')}</button>`}`;
+  el.querySelectorAll('.qz-o button').forEach(b => b.onclick = () => { qPicked = +b.dataset.k; if (qPicked === q.a) qScore++; renderQuiz(); });
+  if ($('qzNext')) $('qzNext').onclick = () => { qzI++; quizNext(); };
+}
+quizStart();
+
 /* ---------- bakultala footer ---------- */
 (function bakul() {
   const box = $('bakul'), cv = $('petals'), cx = cv.getContext('2d');
@@ -534,7 +678,7 @@ $('padSave').addEventListener('click', () => {
 /* ---------- language ---------- */
 function renderAll() {
   applyStatic(); renderStatus(); renderTabs(); renderEvents(); renderRituals(); renderLife(); renderQuote();
-  renderYears(); renderWall(); renderMap(); renderCraft(); renderCharukala(); renderTiles(); renderMotifs(); renderPalette();
+  renderYears(); renderWall(); renderMap(); renderCraft(); renderCharukala(); renderTiles(); renderMotifs(); renderPalette(); renderCampus(); renderBio(); renderColour(); renderQuiz();
 }
 $('langBtn').addEventListener('click', () => {
   lang = lang === 'en' ? 'bn' : 'en';

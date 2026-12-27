@@ -42,12 +42,12 @@
   </a>
   <nav class="nav scroll" aria-label="অংশ">
     <a href="#schedule" data-en="Schedule">সূচি</a>
+    <a href="#map-top" data-en="Map">মানচিত্র</a>
+    <a href="#design" data-en="Design">নকশা</a>
+    <a href="#play" data-en="Play">খেলাঘর</a>
     <a href="#life" data-en="His life">জীবন</a>
     <a href="#years" data-en="Past years">ইতিহাস</a>
-    <a href="#crafts" data-en="Crafts">কারুশিল্প</a>
-    <a href="#design" data-en="Design">নকশা</a>
     <a href="#gallery" data-en="Photos">ছবি</a>
-    <a href="#sketch" data-en="Sketch">কালির খাতা</a>
   </nav>
   <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
 </header>
@@ -112,6 +112,54 @@
 </section>
 <div class="medstrip" aria-hidden="true"></div>
 
+<section class="band melamap" id="map-top">
+  <div class="wrap">
+    <h2 data-en="Charukala from above">ওপর থেকে চারুকলা</h2>
+    <p class="sub" data-en="An illustrated top view of the fair. Tap a place to see what happens there.">মেলার একটি আঁকা মানচিত্র, ওপর থেকে দেখা। কোনো জায়গায় চাপুন, দেখুন সেখানে কী হয়।</p>
+    <div class="mm two">
+      <div class="mm-box">
+        <svg id="campus" viewBox="0 0 800 560" role="img" aria-label="চারুকলা প্রাঙ্গণের আঁকা মানচিত্র">
+          <rect width="800" height="560" fill="#efe4cc"/>
+          <g class="mm-grass"><rect x="20" y="20" width="760" height="460" rx="18" fill="#dfe8c9"/></g>
+          <rect x="0" y="492" width="800" height="68" fill="#3d1730"/>
+          <path d="M0 526 H800" stroke="#f2c230" stroke-width="3" stroke-dasharray="22 16"/>
+          <text x="760" y="550" text-anchor="end" class="mm-road" id="roadLbl">শাহবাগ–টিএসসি সড়ক</text>
+          <path d="M400 492 V420 C400 380 360 360 330 350 M400 420 C430 400 480 395 520 380 M400 300 V380" fill="none" stroke="#e8d7b4" stroke-width="18" stroke-linecap="round"/>
+          <g class="mm-pond"><circle cx="230" cy="395" r="58" fill="#2b938c"/><circle cx="230" cy="395" r="58" fill="none" stroke="#faf5ea" stroke-width="3" stroke-dasharray="6 6"/><path d="M196 392 q10 -8 20 0 t20 0 t20 0" fill="none" stroke="#faf5ea" stroke-width="3"/></g>
+          <g class="mm-bld" fill="#3d1730">
+            <rect x="440" y="230" width="260" height="38" rx="4"/>
+            <rect x="440" y="320" width="260" height="38" rx="4"/>
+            <rect x="440" y="230" width="38" height="128" rx="4"/>
+            <rect x="662" y="230" width="38" height="128" rx="4"/>
+            <rect x="300" y="150" width="140" height="36" rx="4"/>
+            <rect x="404" y="150" width="36" height="92" rx="4"/>
+          </g>
+          <rect x="478" y="268" width="184" height="52" fill="#faf5ea"/>
+          <g fill="#ec6a24"><rect x="130" y="190" width="120" height="66" rx="6"/><rect x="560" y="80" width="160" height="70" rx="6"/></g>
+          <g class="mm-trees">
+            <circle cx="320" cy="290" r="50" fill="#1d6f68"/><circle cx="320" cy="290" r="58" fill="none" stroke="#ec6a24" stroke-width="7"/>
+            <circle cx="160" cy="105" r="30" fill="#24857e"/><circle cx="205" cy="88" r="24" fill="#2b938c"/><circle cx="200" cy="130" r="22" fill="#1d6f68"/>
+            <circle cx="60" cy="300" r="22" fill="#24857e"/><circle cx="740" cy="230" r="24" fill="#24857e"/><circle cx="740" cy="400" r="20" fill="#2b938c"/><circle cx="520" cy="430" r="16" fill="#24857e"/>
+          </g>
+          <g class="mm-stalls" fill="#f2c230" stroke="#3d1730" stroke-width="1.5">
+            <rect x="350" y="440" width="26" height="18"/><rect x="350" y="464" width="26" height="18"/><rect x="424" y="440" width="26" height="18"/><rect x="424" y="464" width="26" height="18"/>
+            <rect x="560" y="448" width="26" height="18"/><rect x="592" y="448" width="26" height="18"/><rect x="624" y="448" width="26" height="18"/><rect x="656" y="448" width="26" height="18"/><rect x="688" y="448" width="26" height="18"/>
+          </g>
+          <circle cx="400" cy="408" r="9" fill="#faf5ea" stroke="#3d1730" stroke-width="3"/>
+          <path d="M372 492 V470 a28 28 0 0 1 56 0 V492" fill="none" stroke="#ec6a24" stroke-width="10"/>
+          <g id="mmPins"></g>
+        </svg>
+        <p class="note" data-en="Drawn by hand as an illustration; places are approximate and not to scale.">হাতে আঁকা চিত্র; জায়গাগুলো আনুমানিক, মাপ মেনে নয়।</p>
+      </div>
+      <div>
+        <article class="mm-card" id="mmCard" aria-live="polite"></article>
+        <div class="mm-list" id="mmList"></div>
+        <p class="mm-arch" data-en="The main building was designed by architect Muzharul Islam and finished in the mid-1950s: linked blocks around courtyards, deep verandahs, a round pond, and the old trees kept in place. It counts among the first modernist buildings of the region.">মূল ভবনের নকশা স্থপতি মাজহারুল ইসলামের, শেষ হয় পঞ্চাশের দশকের মাঝামাঝি: উঠান ঘিরে জোড়া লাগানো ভবন, গভীর বারান্দা, গোল পুকুর, আর পুরোনো গাছগুলো যেমন ছিল তেমন রাখা। এই অঞ্চলের প্রথম দিকের আধুনিক স্থাপত্যের একটি।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band exhibit" id="exhibit">
   <div class="wrap two">
     <figure class="photo">
@@ -151,6 +199,27 @@
     </div>
     <p class="credit-line" data-en="Theme and design ideation of Jainul Utsab 2026: Mohaiminul Rakib">জয়নুল উৎসব ২০২৬-এর থিম ও নকশা ভাবনা: মোহাইমিনুল রাকিব</p>
     <p class="note" data-en="Motifs, palette and renders are from the faculty's Jainul Utsab 2026 identity board, shown here with credit to the Faculty of Fine Arts, University of Dhaka.">মোটিফ, রং ও নকশাচিত্র চারুকলা অনুষদের ‘জয়নুল উৎসব ২০২৬’ নকশা-বোর্ড থেকে, চারুকলা অনুষদ, ঢাকা বিশ্ববিদ্যালয়ের প্রতি কৃতজ্ঞতাসহ।</p>
+  </div>
+</section>
+
+<section class="band play" id="play">
+  <div class="wrap">
+    <h2 data-en="Playroom">খেলাঘর</h2>
+    <p class="sub" data-en="Colour a festival motif, or test what you know about the Shilpacharya.">উৎসবের মোটিফ রাঙান, নয়তো শিল্পাচার্যকে কতটা চেনেন যাচাই করুন।</p>
+    <div class="play-grid">
+      <article class="colour">
+        <h3 data-en="Colour a motif">মোটিফ রাঙান</h3>
+        <div class="cl-pick" id="clPick" role="tablist"></div>
+        <div class="cl-stage"><svg id="clArt" viewBox="0 0 300 300" role="img" aria-label="রাঙানোর মোটিফ"></svg></div>
+        <div class="cl-swatches" id="clSw"></div>
+        <div class="cl-btns">
+          <button type="button" id="clRandom" data-en="Festival colours">উৎসবের রঙে</button>
+          <button type="button" id="clReset" data-en="Start over">নতুন করে</button>
+          <button type="button" id="clSave" data-en="Save picture">ছবি রাখুন</button>
+        </div>
+      </article>
+      <article class="quiz" id="quiz" aria-live="polite"></article>
+    </div>
   </div>
 </section>
 
@@ -212,6 +281,19 @@
   <div class="wrap">
     <h2 data-en="Pictures from the fair">মেলার ছবি</h2>
     <p class="sub" data-en="Jainul Utsab 2026. Tap a picture to see it large.">জয়নুল উৎসব ২০২৬। ছবিতে চাপুন, বড় করে দেখুন।</p>
+    <div class="bio" id="bio">
+      <div class="bio-box">
+        <div class="bio-top" aria-hidden="true"></div>
+        <div class="bio-lens"><div class="bio-reel" id="bioReel"></div></div>
+        <div class="bio-crank" id="bioCrank" role="button" tabindex="0" aria-label="হাতল ঘোরান"><i></i></div>
+        <div class="bio-legs" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <div class="bio-side">
+        <p class="bio-call" id="bioCall"></p>
+        <p class="bio-hint" data-en="Turn the handle (drag it round, or tap it) to roll to the next picture.">হাতল ঘোরান (ঘুরিয়ে টানুন বা চাপুন), পরের ছবি আসবে।</p>
+        <div class="bio-btns"><button type="button" id="bioPrev" aria-label="আগের">←</button><span id="bioCount"></span><button type="button" id="bioNext" aria-label="পরের">→</button></div>
+      </div>
+    </div>
     <div class="tiles" id="tiles"></div>
   </div>
 </section>
