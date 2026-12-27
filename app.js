@@ -134,9 +134,28 @@ const depts = [
   ['অঙ্কন ও চিত্রায়ণ','Drawing and Painting'], ['গ্রাফিক ডিজাইন','Graphic Design',1], ['প্রাচ্যকলা','Oriental Art'], ['ভাস্কর্য','Sculpture'],
   ['মৃৎশিল্প','Ceramics'], ['কারুশিল্প','Crafts'], ['ছাপচিত্র','Printmaking'], ['শিল্পকলার ইতিহাস','History of Art']
 ];
-const tiles = [
-  ['মেলার স্টল','Fair stalls'], ['লিচুতলা','Lichutola'], ['জয়নুল গ্যালারি','Zainul Gallery'],
-  ['কারিগরের হাত','Artisans at work'], ['বকুলতলার সন্ধ্যা','Evening at Bakultala'], ['মুখোশ ও পুতুল','Masks and dolls']
+const photos = [
+  {f:'pots.jpg', w:1200, h:900, bn:'রঙিন মাটির হাঁড়ি আর সরা, স্টলে সাজানো', en:'Painted clay pots laid out at a stall', cbn:'রং করা মাটির হাঁড়ি', cen:'Painted clay pots', wide:1},
+  {f:'masks.jpg', w:1000, h:1250, bn:'দেয়ালে কাঠের মুখোশ, পুঁতির মালা আর আলপনা আঁকা পট', en:'Wooden masks, bead necklaces and an alpana panel on a stall wall', cbn:'মুখোশ, মালা আর আলপনা', cen:'Masks, beads and alpana'},
+  {f:'animals.jpg', w:1200, h:900, bn:'টেরাকোটা আর কালো মাটির ঘোড়া, হাতি ও অন্য খেলনা পশু', en:'Terracotta and black clay horses, elephants and other toy animals', cbn:'টেরাকোটা ও কালো মাটির পশু', cen:'Terracotta and black clay animals', wide:1},
+  {f:'ceramics.jpg', w:900, h:740, bn:'সিরামিকের স্টলে নকশা করা ফুলদানি আর পাত্র', en:'Patterned vases and bowls at the ceramics stall', cbn:'সিরামিকের ফুলদানি', cen:'Ceramic vases'},
+  {f:'sculpture.jpg', w:1000, h:1250, bn:'টেরাকোটার বসা নারীমূর্তি', en:'Seated terracotta figure', cbn:'টেরাকোটার মূর্তি', cen:'Terracotta figure'},
+  {f:'gate-2026.jpg', w:1200, h:1500, bn:'২০২৬ সালের জয়নুল উৎসবে চারুকলার সাজানো গেট', en:'The decorated Charukala gate, Jainul Utsab 2026', cbn:'চারুকলার গেট', cen:'The Charukala gate'}
+];
+const motifs = [
+  {k:'tree', src:'book', bn:'ফুলগাছ', en:'Flower tree', dbn:'প্রচ্ছদের লম্বা ফুলের গাছ, প্রতিটি ফুল এখন একটি রোসেট। এটিই মঞ্চ আর গেটের খুঁটি।', den:'The tall flowering tree of the cover, each flower now a rosette. It became the poles of the stage and gate.'},
+  {k:'bird', src:'book', bn:'পাখি', en:'Bird', dbn:'প্রচ্ছদের ঠোঁটে ফুল নেওয়া পাখি, রেখা ভারী আর রং সমতল করে আঁকা।', den:'The bird with a flower in its beak, redrawn with heavy lines and flat colour.'},
+  {k:'fish', src:'book', bn:'মাছ', en:'Fish', dbn:'প্রচ্ছদের মাছ, শরীরে কাঁথার ফোঁড়ের মতো ডোরা।', den:'The fish of the cover, its body striped like kantha stitches.'},
+  {k:'sprig', src:'book', bn:'শাখা', en:'Sprig', dbn:'পাতার শাখা, কমলা আর সবুজ পাতায় পালাক্রমে।', den:'A leafy sprig, with leaves in turn orange and teal.'},
+  {k:'brow', src:'paint', bn:'ভ্রু', en:'Brow', dbn:'জয়নুলের ছবির মুখের বাঁকা ভ্রু আর নাক, একটি সরল মুখোশে।', den:"The arched brow and nose of a face in Zainul's painting, made into a simple mask."},
+  {k:'pair', src:'paint', bn:'জোড়া মূর্তি', en:'Paired figures', dbn:'পাশাপাশি দুটি নারীমূর্তি, পাখির মতো সরল রূপে।', den:'Two women side by side, simplified into bird-like forms.'},
+  {k:'folds', src:'paint', bn:'কাপড়ের ভাঁজ', en:'Fabric folds', dbn:'শাড়ির ভাঁজের ত্রিভুজ, যা থেকে এসেছে ত্রিভুজের পাড়।', den:'The triangles of a sari fold, which became the triangle border.'},
+  {k:'bangles', src:'paint', bn:'চুড়ি', en:'Bangles', dbn:'হাতের চুড়ি তিনটি বাঁকা রেখায়, যা থেকে এসেছে ঢেউয়ের পাড়।', den:'Bangles on a wrist as three curves, the source of the wave border.'}
+];
+const srcName = {book:['বইয়ের প্রচ্ছদ থেকে · জসীমউদ্‌দীনের নকশী কাঁথার মাঠ','From a book cover · Jasimuddin\'s Nakshi Kanthar Math'], paint:['জয়নুলের চিত্রকর্ম থেকে','From Zainul\'s paintings']};
+const palette = [
+  ['বেগুনি-খয়েরি','Plum','#3f0224','0 70 0 90'], ['কমলা','Orange','#f16322','0 76 100 0'], ['সবুজাভ নীল','Teal','#2b938c','80 25 50 0'],
+  ['লাল-গোলাপি','Raspberry','#ae2d53','25 95 55 10'], ['হলুদ','Yellow','#f1bd36','5 25 90 0'], ['ঘিয়ে','Cream','#f0ead7','5 5 15 0']
 ];
 
 /* ---------- static text ---------- */
@@ -146,6 +165,10 @@ function applyStatic() {
   document.querySelectorAll('[data-en]').forEach(el => {
     if (el.dataset.bn === undefined) el.dataset.bn = el.textContent;
     el.textContent = lang === 'en' ? el.dataset.en : el.dataset.bn;
+  });
+  document.querySelectorAll('[data-en-alt]').forEach(el => {
+    if (el.dataset.bnAlt === undefined) el.dataset.bnAlt = el.alt;
+    el.alt = lang === 'en' ? el.dataset.enAlt : el.dataset.bnAlt;
   });
   $('langBtn').textContent = lang === 'en' ? 'বাংলা' : 'English';
   $('markYear').textContent = N(YEAR);
@@ -293,8 +316,40 @@ function renderCharukala() {
   $('depts').innerHTML = depts.map(([b, e, g]) => `<span class="${g ? 'gdx' : ''}">${lang === 'en' ? e : b}</span>`).join('');
 }
 function renderTiles() {
-  $('tiles').innerHTML = tiles.map(([b, e]) => `<div class="tile"><svg viewBox="0 0 80 200" aria-hidden="true"><use href="#sprig"/></svg><span>${lang === 'en' ? e : b}<br><small>${lang === 'en' ? 'photo coming' : 'ছবি আসছে'}</small></span></div>`).join('');
+  $('tiles').innerHTML = photos.map((p, i) => `<button type="button" class="tile${p.wide ? ' wide' : ''}" data-i="${i}"><img src="assets/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" alt="${lang === 'en' ? p.en : p.bn}"><span>${lang === 'en' ? p.cen : p.cbn}</span></button>`).join('');
 }
+let lbIdx = 0;
+const lb = $('lightbox');
+function showLb(i) {
+  lbIdx = (i + photos.length) % photos.length;
+  const p = photos[lbIdx];
+  $('lbImg').src = 'assets/' + p.f; $('lbImg').alt = lang === 'en' ? p.en : p.bn;
+  $('lbCap').textContent = (lang === 'en' ? p.en + '. Photo: Al Imran' : p.bn + '। ছবি: আল ইমরান');
+  if (!lb.open) lb.showModal ? lb.showModal() : lb.setAttribute('open', '');
+}
+$('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) showLb(+b.dataset.i); });
+$('lbClose').addEventListener('click', () => lb.close ? lb.close() : lb.removeAttribute('open'));
+$('lbPrev').addEventListener('click', () => showLb(lbIdx - 1));
+$('lbNext').addEventListener('click', () => showLb(lbIdx + 1));
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showLb(lbIdx - 1); if (e.key === 'ArrowRight') showLb(lbIdx + 1); });
+
+/* ---------- design story ---------- */
+let motifSel = 0;
+function renderMotifs() {
+  $('motifs').innerHTML = motifs.map((m, i) => `<button type="button" role="tab" aria-selected="${i === motifSel}" data-i="${i}" class="${m.src}"><img src="assets/motifs/${m.k}.png" alt="" loading="lazy"><span>${lang === 'en' ? m.en : m.bn}</span></button>`).join('');
+  const m = motifs[motifSel];
+  $('motifCard').innerHTML = `<img src="assets/motifs/${m.k}.png" alt="${lang === 'en' ? m.en : m.bn}"><div><small>${srcName[m.src][lang === 'en' ? 1 : 0]}</small><h3>${lang === 'en' ? m.en : m.bn}</h3><p>${lang === 'en' ? m.den : m.dbn}</p></div>`;
+}
+$('motifs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { motifSel = +b.dataset.i; renderMotifs(); } });
+function renderPalette() {
+  $('palette').innerHTML = palette.map(([b, e, hex, cmyk]) => `<button type="button" data-hex="${hex}" style="--sw:${hex}"><i></i><b>${lang === 'en' ? e : b}</b><code>${hex}</code><small>CMYK ${lang === 'en' ? cmyk : bnNum(cmyk)}</small></button>`).join('');
+}
+$('palette').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const done = () => { const c = b.querySelector('code'); c.textContent = lang === 'en' ? 'Copied' : 'কপি হয়েছে'; setTimeout(() => c.textContent = b.dataset.hex, 1400); };
+  (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.hex) : Promise.reject()).then(done, done);
+});
 
 /* ---------- hero ink trail ---------- */
 const ink = $('ink'), ictx = ink.getContext('2d');
@@ -385,7 +440,7 @@ $('padSave').addEventListener('click', () => {
 /* ---------- language ---------- */
 function renderAll() {
   applyStatic(); renderStatus(); renderTabs(); renderEvents(); renderRituals(); renderLife(); renderQuote();
-  renderYears(); renderWall(); renderMap(); renderCraft(); renderCharukala(); renderTiles();
+  renderYears(); renderWall(); renderMap(); renderCraft(); renderCharukala(); renderTiles(); renderMotifs(); renderPalette();
 }
 $('langBtn').addEventListener('click', () => {
   lang = lang === 'en' ? 'bn' : 'en';
